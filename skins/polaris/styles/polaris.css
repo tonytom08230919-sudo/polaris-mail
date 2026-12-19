@@ -1,0 +1,289 @@
+/* Polaris-VI | Elastic child skin. Keep mail content and print styles separate. */
+:root {
+  --pv-paper: #f7f4eb;
+  --pv-panel: #eeebe1;
+  --pv-reading: #fffef9;
+  --pv-ink: #1c1a17;
+  --pv-sub: #625f56;
+  --pv-muted: #746f65;
+  --pv-line: #d4cfc3;
+  --pv-key: #8a857a;
+  --pv-verm: #b72b1c;
+  --pv-red: #bd2a18;
+  --pv-pressed: #952114;
+  --pv-tint: #f4dcd0;
+  --pv-hover: #eae5d9;
+  --pv-night: #1b1a18;
+  --pv-label: "Bahnschrift", "Arial Narrow", Arial, sans-serif;
+  --pv-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --pv-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+html.dark-mode {
+  --pv-paper: #232220;
+  --pv-panel: #1d1c1a;
+  --pv-reading: #292825;
+  --pv-ink: #f4f0e6;
+  --pv-sub: #cdc6b9;
+  --pv-muted: #b2aca0;
+  --pv-line: #484640;
+  --pv-key: #858076;
+  --pv-verm: #ff8b72;
+  --pv-red: #ba301f;
+  --pv-pressed: #a32515;
+  --pv-tint: #532b23;
+  --pv-hover: #393631;
+  --pv-night: #141412;
+}
+html body { color:var(--pv-ink); background:var(--pv-paper); font-family:var(--pv-sans); }
+html body :is(input,button,select,textarea) { accent-color:var(--pv-verm); }
+body :is(a,button,[role="button"]):focus-visible {
+  outline:2px solid var(--pv-verm); outline-offset:-3px;
+}
+
+/* Main frame. Let Elastic manage all visibility, drag handles and toolbar overflow. */
+html { scrollbar-color:var(--pv-key) var(--pv-panel); }
+html body:not(.task-login) :is(.popover,.ui-dialog,button,input,select,textarea):not(#messagebody *) { font-family:var(--pv-sans); }
+html #layout #layout-sidebar { background-color:var(--pv-panel); border-color:var(--pv-line); }
+html #layout #layout-list { background-color:var(--pv-paper); border-color:var(--pv-line); }
+html body:not(.task-login) #layout-content { background-color:var(--pv-reading); }
+html body:not(.task-login) #layout > div > :is(.header,.footer) {
+  background:var(--pv-paper); border-color:var(--pv-line); color:var(--pv-ink);
+}
+html body:not(.task-login) #layout > div > .header { border-bottom-color:var(--pv-key); }
+html body:not(.task-login) #layout > div > .footer { background:var(--pv-panel); }
+html body #layout > div > .header :is(a.button,.menu.toolbar a),
+html body #layout .footer :is(a,.pagenav-text) { color:var(--pv-ink); }
+html #layout-menu #taskmenu a:focus { background:#393732; }
+html #layout > div > .header :is(a,.dropbutton):not(.disabled):is(:hover,:focus-visible),
+html #layout .footer a:not(.disabled):hover {
+  background:var(--pv-hover); color:var(--pv-verm);
+}
+html #layout :is(.header,.footer) .toolbar .inner { font-weight:500; }
+html body #layout-menu,html body #layout-menu :is(.popover-header,.special-buttons),
+html body #layout-menu #taskmenu .special-buttons a:not(:focus) {
+  background:var(--pv-night) !important; color:#eae6da; border-color:#45423d;
+}
+#layout-menu #logo { filter:invert(1); opacity:1; width:46px; mix-blend-mode:screen; }
+html #layout-menu #taskmenu a { color:#f5f1e5; border-color:#3f3d38 !important; }
+html #layout-menu #taskmenu a.logout { color:#ff9380 !important; }
+html body #layout-menu #taskmenu a.selected {
+  background:#393732; box-shadow:inset 4px 0 #ef4a32; color:#fff;
+}
+html body #layout-menu #taskmenu a.compose { background:var(--pv-red); color:white; }
+html body #layout-menu #taskmenu a:is(:focus-visible,:hover) { background:#4a443b !important; color:white; }
+html #layout-menu .popover-header a { color:white; }
+@media (min-width:1025px) {
+  #taskmenu.menu a .inner { font-size:12px; letter-spacing:.05em; font-weight:500; }
+  #taskmenu.menu .action-buttons a .inner { font-weight:700; }
+}
+@media (min-width:1025px) and (min-height:700px) {
+  #taskmenu.menu > a,#taskmenu.menu .action-buttons a { height:70px; padding-top:13px; }
+}
+@media (max-width:768px) {
+  html body:not(.task-login) #layout > div > .header { background:var(--pv-night); color:#faf7ec; border-bottom:3px solid var(--pv-red); }
+  html body:not(.task-login) #layout > div > .header :is(a.button,.menu.toolbar a) { color:#f5f0e4; }
+  html body:not(.task-login) #layout > div > .header a.button:is(:hover,:focus-visible) { background:#45423d; }
+  #layout .header .header-title { font-weight:700; letter-spacing:.06em; }
+  html body .floating-action-buttons a.button { color:#fff; background:var(--pv-red); border-radius:2px; }
+}
+
+/* Folder catalogue, with the same trajectory as the frontispiece. */
+html #layout #layout-sidebar:not(.sidebar-right) > .header {
+  color:#f8f4e9; background:var(--pv-night); border-bottom-color:#3a3731;
+}
+html body #layout #layout-sidebar:not(.sidebar-right) > .header a.button { color:#ece7da; }
+html #layout #layout-sidebar:not(.sidebar-right) > .header a.button:hover { background:#4b453c; }
+#layout-sidebar > .header .username {
+  text-align:left !important; line-height:1.45; align-self:center;
+  font:500 13px/1.55 var(--pv-sans); color:#e6dfd1; letter-spacing:0;
+}
+#layout-sidebar .username::before {
+  content:"POLARIS-VI"; display:block; font:700 14px/1.6 var(--pv-label);
+  letter-spacing:.13em; color:#fff; padding-left:30px;
+  background:repeating-linear-gradient(112deg,transparent 0 4px,#fa4e33 4px 9px,transparent 9px 10px) left center / 25px 11px no-repeat;
+}
+#folderlist-content { display:flex; flex-direction:column; }
+#folderlist-content::after {
+  content:""; display:block; margin-top:auto; pointer-events:none; flex:none;
+  width:100%; height:min(19vh,190px); background:url(../images/horizon.svg) center bottom/100% auto no-repeat;
+}
+.dark-mode #folderlist-content::after { opacity:.8; }
+@media (max-height:570px), (max-width:768px) { #folderlist-content::after { display:none; } }
+#mailboxlist { margin-block:16px; }
+#mailboxlist.notree { margin-inline:12px; }
+#mailboxlist > li.mailbox { line-height:44px; border:0; }
+#mailboxlist > li.mailbox > a { font-size:14px; letter-spacing:.025em; }
+#mailboxlist.notree > li.mailbox > a { padding-left:13px; }
+#mailboxlist > li.mailbox > a::before { font-size:1.1em; margin-right:13px; }
+#mailboxlist li.mailbox .unreadcount {
+  border-radius:0; top:50%; right:14px; margin:0; transform:translateY(-50%);
+  background:var(--pv-red); color:#fff; min-width:22px; font:700 13px/21px var(--pv-mono);
+}
+html #layout #mailboxlist li.selected > a {
+  background:var(--pv-red); color:white; box-shadow:none; font-weight:700;
+}
+#mailboxlist li.selected > a .unreadcount { background:#fff9ee; color:#a41c0e; }
+html #layout #mailboxlist li.droptarget > a { box-shadow:inset 0 0 0 3px var(--pv-ink); }
+#layout-sidebar .quota-widget { color:var(--pv-sub); max-width:none; }
+#layout-sidebar .quota-widget .bar { border-radius:0; border:1px solid var(--pv-key); background:var(--pv-reading); }
+#layout-sidebar .quota-widget .value { background:var(--pv-red); opacity:1; }
+
+/* Lists, search and selection */
+html #layout .listing:not(.toolbar) :is(td,li,li ul) { border-color:var(--pv-line); }
+html #layout .listing:not(.toolbar) :is(td,td a,li a) { color:var(--pv-ink); }
+html #layout .listing:not(.toolbar) :is(li.selected,li.selected ul) { background-color:transparent; }
+html #layout .listing:not(.toolbar) :is(tr:not(.selected):hover td,li:not(.selected) > a:hover) { background-color:var(--pv-hover); }
+html #layout .listing:not(.toolbar) :is(tr.selected td,li.selected > a) { background-color:var(--pv-tint); color:var(--pv-ink); }
+html #layout .listing:not(.toolbar) li.selected > a { box-shadow:inset 4px 0 var(--pv-verm); }
+html #layout .listing:not(.toolbar) li.droptarget > a { background-color:var(--pv-tint); }
+html #layout .searchbar { background:var(--pv-reading); border-color:var(--pv-line); }
+#layout .searchbar :is(input,a),#layout .searchbar form::before { color:var(--pv-sub); }
+#layout .searchbar input::placeholder { color:var(--pv-muted); }
+#layout .searchbar:focus-within { box-shadow:inset 0 -2px var(--pv-verm); }
+#layout .searchbar a:is(.selected,:hover,:focus-visible) { color:var(--pv-verm); }
+#messagelist tbody td { padding-block:6px; }
+#messagelist tbody td.subject { padding-left:12px; }
+#messagelist tbody td.subject span.fromto { color:var(--pv-sub); font-size:13px; font-weight:500; }
+#messagelist tbody td.subject :is(span.date,span.size) { font-size:12px; color:var(--pv-sub); font-variant-numeric:tabular-nums; }
+#messagelist tbody td.subject span.subject a { color:var(--pv-ink); font-size:14px; }
+#messagelist tbody tr.unread td.subject :is(.fromto,.subject a) { color:var(--pv-ink); font-weight:700; }
+#messagelist tbody tr.selected td.subject { box-shadow:inset 4px 0 var(--pv-verm); }
+#messagelist tbody tr.selected td.subject span.subject a { font-weight:700; }
+#messagelist tbody tr.deleted td { opacity:.55; text-decoration:line-through; }
+#messagelist tbody tr td.subject .msgicon.status { color:var(--pv-key); }
+#messagelist tbody tr td.subject .msgicon.status:not(.unread,.unreadchildren,.replied,.forwarded,:hover) { opacity:.32; }
+#messagelist tbody tr td.subject .msgicon.unread,#messagelist tbody tr td.subject .msgicon.status:hover,
+#messagelist td.flags .flagged,#messagelist tr.flagged td.subject span.fromto { color:var(--pv-verm); }
+#messagelist tbody tr td.flags .attachment span { color:var(--pv-sub); }
+html.touch #messagelist tbody tr td.flags { background:transparent; border:none; pointer-events:none; }
+html.touch #messagelist td.flags .attachment { pointer-events:auto; }
+html.touch #messagelist tbody tr.flagged .fromto::before { content:""; display:inline-block; width:6px; height:10px; margin-right:6px; background:var(--pv-verm); }
+html .listing-hover-menu { color:var(--pv-ink); background-color:var(--pv-reading); border-radius:0; border-color:var(--pv-key); }
+html .listing-hover-menu :is(a.button,span.txt) { color:var(--pv-sub); }
+html .listing-hover-menu a.button:hover { color:var(--pv-verm); }
+html .listing-info,html .listing span.secondary { color:var(--pv-sub); }
+
+
+/* Letterhead and plain text only. HTML messages retain the sender's layout. */
+.task-mail #layout-content > .frame-content:has(#message-header) {
+  padding:clamp(20px,4.5vw,52px) clamp(19px,5.5vw,66px);
+}
+#message-header {
+  position:relative; padding-bottom:22px; margin-bottom:19px; border-bottom:1px solid var(--pv-line);
+}
+#message-header > h2.subject {
+  color:var(--pv-ink); font-size:clamp(21px,3.25vw,28px);
+  font-weight:750; line-height:1.45; margin-bottom:19px; overflow-wrap:anywhere;
+}
+body.status-flagged #message-header > h2.subject::before { color:var(--pv-verm); font-size:.77em; margin-right:.55em; }
+#message-header > h2.subject a.extwin { margin-inline-start:.28em; color:var(--pv-muted); font-size:.8em; }
+#message-header .header { align-items:center; }
+html #message-header .header img.contactphoto { width:46px; height:46px; border-radius:0; background:var(--pv-panel)!important; }
+html #message-header .header img.contactphoto[src*="contactpic.svg"] { background:var(--pv-panel)!important; filter:grayscale(1) contrast(1.08); }
+#message-header .header-summary { line-height:1.75; color:var(--pv-sub); }
+#message-header .header-links { margin-top:4px; font-size:.9rem; }
+#message-header a,#messagebody .message-part a,#attachment-list a { color:var(--pv-verm); }
+#message-header a:hover { text-decoration:underline; }
+#message-header .header-summary .adr a { font-weight:650; }
+#messagebody div.message-part div.pre {
+  color:var(--pv-ink); font:400 16px/1.85 var(--pv-sans); overflow-wrap:anywhere;
+}
+#messagebody div.message-part blockquote { background:var(--pv-paper); border-color:var(--pv-key); color:var(--pv-sub); }
+#messagebody div.message-part span.sig { color:var(--pv-sub); }
+@media (max-width:500px) {
+  #message-header { padding-bottom:15px; margin-bottom:10px; }
+  #message-header > h2.subject { font-size:20px; margin-bottom:14px; }
+  #messagebody div.message-part div.pre { font-size:15px; line-height:1.8; }
+  #message-header .header-summary { font-size:13px; }
+}
+
+/* Compose, preferences and address book */
+#compose-content > form { padding:clamp(14px,3.2vw,44px) clamp(14px,3vw,42px) 12px; }
+#compose-content > .formbuttons { padding-inline:clamp(14px,3vw,42px); }
+#compose-headers .form-group { margin-bottom:13px; }
+#compose-headers label { color:var(--pv-sub); font-weight:600; }
+#compose-headers .col-2 { max-width:110px; }
+#compose-headers .col-10 { flex-grow:1; max-width:none; }
+#compose-headers :is(.form-control,.input-group-text,.custom-select) { min-height:38px; }
+#compose-content #composebody {
+  font:400 16px/1.75 var(--pv-sans); padding:18px; height:clamp(200px,calc(100vh - 400px),1000px);
+}
+/* The native editor toggle sits absolutely positioned over the plain text area. */
+#compose-content .html-editor > #composebody { padding-top:48px; }
+#compose-content .tox.tox-tinymce { border-radius:0; border-color:var(--pv-line); }
+#compose-content .tox.tox-tinymce.focused { border-color:var(--pv-verm)!important; box-shadow:0 0 0 1px var(--pv-verm)!important; }
+#compose-content .tox .tox-toolbar-overlord > div,#compose-content .tox .tox-toolbar { background-color:var(--pv-panel); }
+#compose-content .tox :is(.tox-tbtn:hover,.tox-tbtn--enabled) { background:var(--pv-tint); }
+#compose-content .send { min-width:118px; font-size:15px; letter-spacing:.05em; }
+#compose-attachments.file-upload { border:1px dashed var(--pv-key); border-radius:0; background:var(--pv-paper); }
+#compose-attachments.file-upload::after { color:var(--pv-line); }
+#compose-attachments.file-upload.droptarget::after {
+  content:""; background-color:var(--pv-key); opacity:.45; width:64px; height:64px; margin:3rem auto 2rem;
+  clip-path:polygon(39% 0,61% 0,61% 42%,76% 28%,89% 41%,50% 76%,11% 41%,24% 28%,39% 42%,39% 0,0 0,0 68%,12% 68%,12% 86%,88% 86%,88% 68%,100% 68%,100% 100%,0 100%,0 0);
+}
+#compose-attachments .hint,html .formcontent .hint { color:var(--pv-sub); }
+#compose-content .editor-toolbar { background:var(--pv-panel); border-color:var(--pv-line); border-radius:0; }
+#compose-content .recipient-input li.recipient { background:var(--pv-panel); border-color:var(--pv-line); border-radius:1px; }
+html body:not(.task-login) :is(.form-control,.custom-select,.custom-file-label,.input-group-text,.recipient-input):not(#messagebody *) {
+  background-color:var(--pv-reading); border-color:var(--pv-line); border-radius:0; color:var(--pv-ink);
+}
+html body:not(.task-login) #layout .input-group-text:not(#messagebody *) { background-color:var(--pv-panel); color:var(--pv-sub); }
+html body:not(.task-login) #layout :is(.form-control:focus,.custom-select:focus,.input-group-text:focus,.recipient-input.focus):not(.is-invalid,#messagebody *) {
+  border-color:var(--pv-verm); box-shadow:0 0 0 1px var(--pv-verm); z-index:2;
+}
+html body:not(.task-login) :is(.btn,.popover,.ui-dialog,.alert,.table-widget,.skinthumbnail):not(#messagebody *) { border-radius:0; }
+html body :is(.formcontent,.formbuttons,.ui-dialog,.popover,.content) .btn-primary:not(#messagebody *) {
+  color:#fff; background:var(--pv-red); border-color:var(--pv-red); font-weight:600;
+}
+html body :is(.formcontent,.formbuttons,.ui-dialog,.popover,.content) .btn-primary:not(:disabled,#messagebody *):hover {
+  color:white; background:var(--pv-pressed); border-color:var(--pv-pressed);
+}
+html body #layout .btn-secondary:not(#messagebody *) {
+  background:var(--pv-night); color:#fff; border:1px solid var(--pv-key); border-radius:0;
+}
+html #layout .btn-secondary:not(:disabled,#messagebody *):hover { background:var(--pv-pressed); }
+html body #layout :is(.btn-link,.formcontent a:not(.btn,.icon,.input-group-text)):not(#messagebody *) { color:var(--pv-verm); }
+html body #layout .custom-control-input:checked ~ .custom-control-label::before { background-color:var(--pv-red); border-color:var(--pv-red); }
+html #layout .custom-control-input:focus ~ .custom-control-label::before { box-shadow:0 0 0 2px var(--pv-key); }
+html #layout .formcontent :is(legend,h2,h3),html #layout .formcontent label { color:var(--pv-ink); border-color:var(--pv-line); }
+html body :is(.ui-dialog,.ui-dialog-titlebar,.ui-dialog-buttonpane,.ui-widget-content,.popover,.popover-body,.popover-header):not(#messagebody *) {
+  background-color:var(--pv-paper); color:var(--pv-ink); border-color:var(--pv-line);
+}
+html body .popover .menu li,html body .popover .listing li > a { color:var(--pv-ink); border-color:var(--pv-line); }
+html body .popover .menu li > a:not(.disabled):is(:hover,:focus-visible),html body .ui-menu .ui-state-active {
+  background:var(--pv-hover)!important; color:var(--pv-verm);
+}
+html body .nav-tabs .nav-link { color:var(--pv-sub); }
+html body .nav-tabs .nav-link.active { color:var(--pv-verm); background:var(--pv-reading); border-color:var(--pv-line); }
+#messagestack .alert { border-radius:0; }
+#messagestack .alert-danger { color:white; background-color:#a62217; }
+@media (max-width:768px) {
+  #compose-content > form { padding:14px 12px; }
+  #compose-headers .form-group { margin-bottom:8px; }
+  #compose-content #composebody { padding:12px; height:clamp(210px,calc(100vh - 350px),640px); }
+}
+html #directorylist > li > a,html #settings-menu > li > a { padding-block:5px; }
+html #sections-table tr td { padding-block:5px; }
+html #layout-sidebar .scroller > :is(#directorylist,#settings-menu) { margin-top:12px; }
+html #layout .listing td.section { color:var(--pv-ink); }
+html body.task-addressbook .formcontent a:not(.btn,.icon) { color:var(--pv-verm); }
+html body.task-addressbook .contact-header { margin-bottom:1.5rem; }
+html body.task-addressbook #contactpic { border-radius:0; background:var(--pv-panel); }
+html body.task-addressbook #contacthead .source.row { color:var(--pv-sub); }
+html body.task-addressbook .nav-tabs { border-color:var(--pv-line); }
+html body.task-addressbook #contacts-table tr td { padding-block:5px; }
+@media (min-width:580px) {
+  html.iframe body.task-addressbook > .formcontent { padding:2.2rem 2.5rem 1rem; }
+  html.iframe body.task-addressbook > .formbuttons { padding-inline:2.5rem; }
+}
+html body.task-settings .formcontent a:not(.btn,.icon) { color:var(--pv-verm); }
+html body.task-settings .custom-control-input:checked ~ .custom-control-label::before {
+  background-color:var(--pv-red); border-color:var(--pv-red);
+}
+html body.task-settings .formcontent :is(.form-control,.custom-select):focus {
+  border-color:var(--pv-verm); box-shadow:0 0 0 1px var(--pv-verm);
+}
+html body.task-settings .skinthumbnail { border-color:var(--pv-line); }
+html body.task-settings .formcontent .skinselection { color:var(--pv-sub); }
+html body #layout .floating-action-buttons a.button { opacity:1; box-shadow:0 2px 6px #201c1630; }
+html body #layout .floating-action-buttons a.button:hover { background:var(--pv-pressed); }

@@ -765,7 +765,7 @@ $config['max_disclosed_recipients'] = 5;
 $config['max_group_members'] = 0;
 
 // Name your service. This is displayed on the login screen and in the window title
-$config['product_name'] = 'Roundcube Webmail';
+$config['product_name'] = '北极星 · Polaris-VI 个人邮件系统';
 
 // Add this user-agent to message headers when sending. Default: not set.
 $config['useragent'] = null;
@@ -923,7 +923,7 @@ $config['forward_prefix'] = 'Fwd:';
 // ----------------------------------
 
 // List of active plugins (in plugins/ directory)
-$config['plugins'] = [];
+$config['plugins'] = ['polaris_accounts'];
 
 // ----------------------------------
 // USER INTERFACE
@@ -1333,7 +1333,7 @@ $config['collected_senders'] = true;
 $config['default_charset'] = 'ISO-8859-1';
 
 // Skin name: folder from skins/
-$config['skin'] = 'elastic';
+$config['skin'] = 'polaris';
 
 // Limit skins available for the user.
 // Note: When not empty, it should include the default skin set in 'skin' option.

@@ -1,0 +1,53 @@
+<roundcube:include file="includes/layout.html" />
+
+<div id="layout-content" class="selected no-navbar pv-gate" role="main">
+  <div class="pv-spread">
+    <div class="pv-poster" aria-hidden="true"></div>
+    <div class="pv-paper">
+      <header class="pv-imprint">
+        <div class="pv-wordmark" aria-label="北极星 Polaris-VI">
+          <roundcube:object name="logo" src="/images/polaris.svg" id="logo" alt="" />
+          <div><b lang="zh-CN">北极星</b><strong>POLARIS-VI</strong></div>
+        </div>
+        <roundcube:if condition="config:dark_mode_support" />
+          <roundcube:add_label name="darkmode" />
+          <roundcube:add_label name="lightmode" />
+          <div id="taskmenu" class="pv-mode">
+            <a class="theme dark" href="#appearance" role="button">
+              <svg class="pv-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 1 1 10 3.3a8.2 8.2 0 0 0 10.7 10.7Z"/></svg>
+              <svg class="pv-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></svg>
+              <span class="voice"><roundcube:label name="darkmode" /></span>
+            </a>
+          </div>
+        <roundcube:endif />
+      </header>
+      <div class="pv-auth">
+        <div class="pv-kicker" lang="en"><i></i>POLARIS-VI &nbsp;/&nbsp; WEBMAIL</div>
+        <h1 lang="zh-CN">个人邮件系统</h1>
+        <roundcube:form id="login-form" name="login-form" method="post" class="propform">
+          <roundcube:object name="loginform" form="login-form" size="40" submit=true class="form-control" />
+          <div id="login-footer" role="contentinfo">
+            <roundcube:if condition="config:support_url" />
+              <a href="<roundcube:var name='config:support_url' />" target="_blank" rel="noopener" class="support-link"><roundcube:label name="support" /></a>
+            <roundcube:endif />
+            <roundcube:container name="loginfooter" id="login-footer" />
+          </div>
+        </form>
+        <div class="pv-members" lang="zh-CN">
+          <svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.5 18 5v5q0 6.6-8 10.5Q2 16.6 2 10V5Z"/><path d="m6.4 10.7 2.5 2.4 4.8-5"/></svg>
+          仅限北极星组织成员使用
+        </div>
+      </div>
+      <footer class="pv-colophon">
+        <span>© POLARIS-VI</span>
+        <roundcube:if condition="config:display_product_info &gt; 0" />
+          <span class="pv-product"><roundcube:object name="productname" /> <roundcube:object name="version" condition="config:display_product_info == 2" /></span>
+        <roundcube:endif />
+        <button type="button" class="pv-clock"><i></i><span>UTC</span><time>--:--:--</time></button>
+      </footer>
+    </div>
+  </div>
+</div>
+<noscript><p class="noscriptwarning"><roundcube:label name="noscriptwarning" /></p></noscript>
+<script src="/access.js"></script>
+<roundcube:include file="includes/footer.html" />

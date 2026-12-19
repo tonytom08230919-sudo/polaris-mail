@@ -1,0 +1,14 @@
+{
+    "name": "polaris-vi/polaris_accounts",
+    "type": "roundcube-plugin",
+    "description": "Gmail accounts and isolated mailbox switching for Roundcube",
+    "license": "GPL-3.0-or-later",
+    "version": "1.0.0",
+    "require": {
+        "php": ">=8.1",
+        "ext-sodium": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.0",
+        "pear/mail_mime": "^1.10"
+    }
+}

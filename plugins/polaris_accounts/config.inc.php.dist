@@ -1,0 +1,9 @@
+<?php
+// Optional local override. The plugin also accepts these environment variables directly.
+// The registered Google web application redirect URI must match this URL exactly.
+$config['polaris_accounts'] = [
+    'client_id'     => getenv('POLARIS_GOOGLE_CLIENT_ID') ?: '',
+    'client_secret' => getenv('POLARIS_GOOGLE_CLIENT_SECRET') ?: '',
+    'redirect_uri'  => getenv('POLARIS_GOOGLE_REDIRECT_URI') ?: '',
+    'key'           => getenv('POLARIS_MAIL_KEY') ?: '', // Base64 of 32 random bytes, distinct from des_key
+];

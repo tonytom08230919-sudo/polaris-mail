@@ -1,0 +1,105 @@
+[
+  {
+    "from": "林静远 · 城市研究室 <jy.lin@field.example>",
+    "subject": "北纬 64° 的第一批观测记录",
+    "text": "知远，你好：\n\n第一批记录已整理好，随信附上观测站清单。昨夜云层在 23 时后逐渐散开，西北方向出现了两段清晰的光带。第二段持续了约 11 分钟，记录比前一晚完整得多。\n\n请先对照站点编号和时区。图中标注均采用当地时间，原始表格保留了 UTC，后续汇编时需要统一。\n\n周四下午我会在资料室。如果你也有空，我们可以一起挑出下一期通讯里的三幅图。\n\n静远",
+    "file": "观测站清单.csv",
+    "content": "站号,纬度,经度\r\nP01,64.1,-21.9\r\nP02,64.2,-21.7\r\n",
+    "unread": true,
+    "starred": true,
+    "label": "Label_1"
+  },
+  {
+    "from": "档案室 <office@archive.example>",
+    "subject": "冬季影像征集 · 目录与交接时间",
+    "text": "十二月的影像目录已经完成初校。请在周五之前确认作品名称和拍摄地点。纸质底片会由值班人员当面接收。",
+    "unread": true,
+    "label": "Label_2"
+  },
+  {
+    "from": "方禾 <fh@studio.example>",
+    "subject": "关于周六的印刷工作坊",
+    "text": "这次带了几套新刻的木字，想先试黑色和朱红两版。工作台十点开放，记得带围裙。",
+    "starred": true
+  },
+  {
+    "from": "北方自然史学会 <journal@nature.example>",
+    "subject": "自然笔记 12 月刊已送达",
+    "text": "本期收录了极地夜空、候鸟迁徙和冬季潮汐的三组手记。感谢你为校对工作提供的帮助。",
+    "unread": true,
+    "label": "Label_1"
+  },
+  {
+    "from": "宋宁 <song@polar.example>",
+    "subject": "Re: 关于下周的航线示意图",
+    "text": "图例已经改成中文。调整后的线宽对纸本印刷更友好，下午一起确认一下最终的版式吧。"
+  },
+  {
+    "from": "阅览服务部 <library@campus.example>",
+    "subject": "预借书目到馆提醒",
+    "text": "你预借的《北极航路图志》已送至主馆一楼前台，取书期限为七天。"
+  },
+  {
+    "from": "陆屿 <yu@studio.example>",
+    "subject": "归档清单与文件命名",
+    "text": "已经按年份、站点、序号整理完毕。不确定出处的照片单独放在最后一组。",
+    "label": "Label_2"
+  },
+  {
+    "from": "合作社通讯 <letter@studio.example>",
+    "subject": "第 18 期 · 冬至前夕",
+    "text": "入夜越来越早，暗房里的工作也繁忙起来。下期通讯将聚焦海港和灯塔的变化。"
+  },
+  {
+    "from": "江淮 <huai@field.example>",
+    "subject": "潮汐测量小组邀请",
+    "text": "时间暂定下周二上午九点，会前请先翻阅校准记录。"
+  },
+  {
+    "from": "观象台 <notice@station.example>",
+    "subject": "夜间开放日期表",
+    "text": "本月最后一个星期六安排公众观测活动。遇到阴雨天气将另行通知。"
+  },
+  {
+    "from": "何亦然 <yiran@press.example>",
+    "subject": "手册二校意见",
+    "text": "第五页的标注已核实，只有附录还需要校对。"
+  },
+  {
+    "from": "周夏 <xia@field.example>",
+    "subject": "周末见",
+    "text": "我会在下午两点到达，见面聊。"
+  },
+  {
+    "from": "沈秋 <qiu@design.example>",
+    "subject": "纸张与色卡",
+    "text": "两份手工样本都寄出了，收到后告诉我你更喜欢哪个。"
+  },
+  {
+    "from": "设备室 <lab@field.example>",
+    "subject": "三脚架已完成归还",
+    "text": "借用记录已更新。"
+  },
+  {
+    "from": "程澈 <che@campus.example>",
+    "subject": "展览邀约",
+    "text": "年底的小展在旧楼举办，开幕日再见。"
+  },
+  {
+    "from": "旧书库 <book@archive.example>",
+    "subject": "馆藏目录更新",
+    "text": "首批资料已经完成数字化。"
+  },
+  {
+    "from": "样式测试 <html@field.example>",
+    "subject": "<img onerror=alert(1)> 测试文本",
+    "text": "安全的纯文本",
+    "html": true
+  },
+  {
+    "from": "档案室 <office@archive.example>",
+    "subject": "归档邮件 · 春季资料",
+    "text": "这里是已经归档的资料。",
+    "archived": true
+  }
+]

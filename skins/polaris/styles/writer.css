@@ -1,0 +1,58 @@
+/* Editorial stationery sits above the editor, outside the native toolbar. */
+.pv-writing,.pv-sheet-actions,.pv-presets {
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+}
+.pv-writing {
+  margin:0 0 6px; min-height:34px; color:var(--pv-sub);
+}
+.pv-writing .pv-button { padding:0 10px; min-height:34px; }
+.pv-writing .pv-button:first-child { margin-left:-7px; }
+.pv-writing .pv-button:last-child { margin-inline:auto -7px; }
+.pv-writing .pv-icon { color:var(--pv-verm); width:17px; height:17px; }
+.pv-writing .pv-undo { color:var(--pv-verm); text-decoration:underline; text-underline-offset:3px; }
+.pv-writing-status:not(:empty) { display:block; margin-bottom:8px; color:var(--pv-verm); font-size:13px; }
+.pv-sheet { padding:clamp(24px,4.5vw,40px); }
+.pv-sheet h2 { font-size:clamp(23px,4vw,30px); margin-bottom:22px; }
+.pv-sheet .pv-presets { border-bottom:2px solid var(--pv-ink); gap:0; }
+.pv-preset { flex:1; min-height:40px; color:var(--pv-sub); font-size:14px; }
+.pv-sheet .pv-preset[aria-pressed="true"] { color:white; background:var(--pv-night); }
+.pv-sheet textarea.pv-note {
+  padding:18px; border-width:0 1px 1px; border-color:var(--pv-line); resize:vertical;
+  font:400 15px/1.8 var(--pv-sans); width:100%; height:clamp(194px,40vh,410px);
+  background-color:var(--pv-reading); min-height:132px;
+}
+.pv-sheet .pv-note::selection { background:var(--pv-tint); color:var(--pv-ink); }
+.pv-sheet-actions { margin-top:20px; }
+.pv-sheet-actions .pv-button:not(.pv-main) { min-height:38px; padding:0 8px; }
+.pv-sheet-actions .pv-button:first-child:not(.pv-main) { margin-left:-6px; }
+.pv-sheet-actions .pv-main { margin-left:auto; }
+.pv-sheet p { font:400 13px/1.65 var(--pv-sans); color:var(--pv-sub); margin:14px 0 0; }
+.pv-check-dialog { width:min(480px,94vw); }
+.pv-check-dialog ul { list-style:none; padding:0; margin:8px 0 0; color:var(--pv-sub); }
+.pv-check-dialog li { display:flex; align-items:center; gap:10px; min-height:48px; border-bottom:1px solid var(--pv-line); }
+.pv-check-dialog .pv-attention { color:var(--pv-verm); font-weight:600; }
+.pv-check-dialog li .pv-button { min-width:38px; height:38px; margin-left:auto; }
+.pv-rollup { padding:11px 12px; border-left:4px solid var(--pv-red); background:var(--pv-panel); font-size:15px; font-weight:650; }
+#compose-content .pv-writing ~ #composebodycontainer #composebody { height:clamp(198px,calc(100vh - 440px),1000px); }
+@media (max-width:768px) {
+  .pv-writing { gap:0; margin-bottom:3px; }
+  .pv-writing .pv-button { font-size:13px; gap:4px; min-height:40px; padding:0 7px; }
+  .pv-writing .pv-button:first-child { margin-left:-4px; }
+  .pv-writing .pv-button:last-child { margin-right:-4px; }
+  #compose-content .pv-writing ~ #composebodycontainer #composebody { height:clamp(205px,calc(100vh - 390px),640px); }
+}
+@media (max-width:520px) {
+  .pv-sheet { padding:30px 15px 19px; }
+  .pv-sheet .pv-index { font-size:10px; }
+  .pv-sheet .pv-button { font-size:13px; }
+  .pv-sheet textarea.pv-note { padding:14px; font-size:16px; }
+  .pv-sheet-actions { gap:2px; margin-top:12px; }
+  .pv-sheet-actions .pv-button:not(.pv-main) { padding-inline:6px; }
+  .pv-sheet-actions .pv-main { padding:0 10px; min-height:42px; }
+}
+@media (max-width:355px) {
+  .pv-sheet-actions .pv-icon { display:none; }
+  .pv-sheet .pv-button,.pv-writing .pv-button { font-size:12px; }
+  .pv-writing:has(.pv-undo) .pv-icon { display:none; }
+  .pv-writing:has(.pv-undo) .pv-button { padding-inline:4px; }
+}

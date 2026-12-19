@@ -56,7 +56,8 @@ class rcube_db_sqlite extends rcube_db
             if (strlen($data)) {
                 $this->debug('INITIALIZE DATABASE');
 
-                $q = $dbh->exec($data);
+                // Keep automatic creation consistent with exec_script() on sites using db_prefix.
+                $q = $dbh->exec($this->fix_table_names($data));
 
                 if ($q === false) {
                     $error = $dbh->errorInfo();

@@ -1,0 +1,19 @@
+{
+    "name": "北极星 · Polaris-VI",
+    "version": "2.1.0",
+    "extends": "elastic",
+    "author": "Polaris-VI",
+    "license": "CC BY-SA 3.0",
+    "license-url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "config": {
+        "skin_logo": {
+            "*": "/images/polaris.svg",
+            "[favicon]": "/images/polaris.svg"
+        }
+    },
+    "meta": {
+        "theme-color": "#191816",
+        "msapplication-navbutton-color": "#191816",
+        "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+    }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-pv-watermark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北极星 · Polaris-VI</title>
+<style>
+  :root { --paper:#fbf9f2; --ink:#4d473f; --line:#b4ad9c; --red:#bc3222; --grid:rgba(131,108,71,.055) }
+  .dark-mode { --paper:#292825; --ink:#d3cbbd; --line:#736f68; --red:#ed795e; --grid:rgba(245,226,200,.035) }
+  html,body { height:100%; margin:0; overflow:hidden; }
+  body { display:grid; place-items:center; background-color:var(--paper); color:var(--ink);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:40px 40px; }
+  main { width:min(72vw,355px,75vh); text-align:center; }
+  svg { width:100%; display:block; }
+  b { display:block; font:800 clamp(15px,3.7vw,23px)/1.6 "Bahnschrift",Arial,sans-serif; letter-spacing:.19em; padding-left:.19em; }
+  small { font:600 11px/2.5 "Noto Sans SC","Microsoft YaHei",sans-serif; letter-spacing:.38em; padding-left:.38em; }
+</style>
+<script>
+try {
+  if (document.cookie.includes('colorMode=dark') ||
+    (!document.cookie.includes('colorMode=light') && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.classList.add('dark-mode');
+} catch (_) {}
+</script>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+    <g stroke="var(--line)">
+      <circle cx="180" cy="114" r="88" stroke-dasharray="3 5"/>
+      <path d="M18 114h324M180 10v201M32 109v10m296-10v10M175 20h10M175 205h10" opacity=".7"/>
+      <ellipse cx="180" cy="114" rx="160" ry="49" transform="rotate(-24 180 114)"/>
+      <ellipse cx="180" cy="114" rx="129" ry="44" transform="rotate(22 180 114)" stroke-dasharray="2 4"/>
+    </g>
+    <circle cx="180" cy="114" r="68" fill="var(--red)"/>
+    <g transform="translate(180 114) rotate(-17)" stroke="var(--paper)" stroke-width="2.8" fill="var(--red)">
+      <rect x="-43" y="-28" width="86" height="56"/>
+      <path d="m-43 28 35-29m51 29L8-1"/>
+      <path d="M-43-28 0 6l43-34"/>
+    </g>
+    <path d="M283 4c0 29 4 33 31 34-27 1-31 5-31 35-1-30-5-34-32-35 27-1 31-5 32-34Z" fill="var(--ink)"/>
+    <circle cx="80" cy="190" r="4" fill="var(--red)"/>
+    <path d="M77 55h12m-6-6v12m193 103h10m-5-5v10" stroke="var(--ink)"/>
+  </svg>
+  <b>POLARIS-VI</b>
+  <small>北极星个人邮件系统</small>
+</main>
+</body>
+</html>

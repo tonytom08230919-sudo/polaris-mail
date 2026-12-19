@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>邮箱账户 · 北极星 Polaris-VI · 离线演示</title>
+  <link rel="icon" href="../skins/polaris/images/polaris.svg">
+  <link rel="stylesheet" href="../skins/polaris/styles/polaris.css">
+  <link rel="stylesheet" href="../skins/polaris/styles/desk.css">
+  <link rel="stylesheet" href="../skins/polaris/styles/mail.css">
+  <link rel="stylesheet" href="../skins/polaris/styles/writer.css">
+  <link rel="stylesheet" href="../plugins/polaris_accounts/accounts.css">
+  <link rel="stylesheet" href="accounts-demo.css">
+</head>
+<body class="task-polaris">
+  <main id="layout">
+    <aside id="layout-menu" aria-label="体验菜单">
+      <img src="../skins/polaris/images/polaris.svg" width="42" height="42" alt="北极星">
+      <button type="button" id="demo-home">组织邮箱</button>
+      <button type="button" id="demo-center">邮箱账户</button>
+      <button type="button" id="demo-theme">夜间模式</button>
+    </aside>
+    <div id="layout-content" class="selected pa-layout">
+      <div class="header pa-header">
+        <span class="header-title">通信账户管理中心</span>
+        <div id="pa-tools"></div>
+      </div>
+      <div class="demo-band"><b>离线演示</b><span>示例账户 · 模拟收发 · 刷新复原</span><button type="button" id="demo-mobile">夜间模式</button></div>
+      <div id="pa-root" aria-label="邮箱账户"></div>
+    </div>
+  </main>
+  <script src="../skins/polaris/controls.js"></script>
+  <script src="../skins/polaris/time.js"></script>
+  <script src="../skins/polaris/atlas.js"></script>
+  <script src="../skins/polaris/map.js"></script>
+  <script src="../skins/polaris/desk.js"></script>
+  <script src="../skins/polaris/reading.js"></script>
+  <script src="../skins/polaris/writer.js"></script>
+  <script src="../plugins/polaris_accounts/accounts.js"></script>
+  <script src="../plugins/polaris_accounts/mailbox.js"></script>
+  <script id="sample" type="application/json">[]</script>
+  <script src="accounts-mock.js"></script>
+</body>
+</html>

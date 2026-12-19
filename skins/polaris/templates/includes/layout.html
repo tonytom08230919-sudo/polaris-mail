@@ -1,0 +1,11 @@
+<roundcube:include file="includes/layout.html" skinPath="skins/elastic" />
+<link rel="stylesheet" href="/styles/polaris.css" media="screen" />
+<roundcube:if condition="env:task == 'login'" />
+<link rel="stylesheet" href="/styles/access.css" media="screen" />
+<roundcube:elseif condition="(env:task == 'mail' || env:task == 'polaris') && env:action != 'print'" />
+<link rel="stylesheet" href="/styles/desk.css" media="screen" />
+<link rel="stylesheet" href="/styles/mail.css" media="screen" />
+<roundcube:if condition="env:action == 'compose' || env:task == 'polaris'" />
+<link rel="stylesheet" href="/styles/writer.css" media="screen" />
+<roundcube:endif />
+<roundcube:endif />

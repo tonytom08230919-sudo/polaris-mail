@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>北极星 · 个人邮件系统 · 离线体验</title>
+  <link rel="icon" href="../skins/polaris/images/polaris.svg">
+  <link rel="stylesheet" href="../skins/polaris/styles/polaris.css">
+  <link rel="stylesheet" href="../skins/polaris/styles/desk.css">
+  <link rel="stylesheet" href="../skins/polaris/styles/mail.css">
+  <link rel="stylesheet" href="../skins/polaris/styles/writer.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="task-mail">
+  <main id="layout" data-view="home">
+    <aside class="d-nav" id="layout-menu" aria-label="体验菜单">
+      <div class="d-brand">
+        <img src="../skins/polaris/images/polaris.svg" width="43" height="43" alt="">
+        <div><strong>北极星</strong><b>POLARIS-VI</b></div>
+      </div>
+      <span class="d-label">离线体验</span>
+      <button class="pv-button pv-main" id="new" type="button"><svg class="pv-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="m8 13 11-11 3 3-11 11-4 1zM12 4H3v17h17v-9"/></svg>写信</button>
+      <button class="pv-button" id="home" type="button" aria-pressed="true"><svg class="pv-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>收件箱<span id="count"></span></button>
+      <button class="pv-button" id="desk" type="button"></button>
+      <div class="d-flex"></div>
+      <img class="d-hills" src="../skins/polaris/images/horizon.svg" alt="">
+      <button class="pv-button" id="theme" type="button"></button>
+      <button class="pv-button" id="guide" type="button"><svg class="pv-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v1m0 2v2"/></svg>体验指南</button>
+    </aside>
+
+    <section id="layout-list" aria-label="示例邮件">
+      <div class="d-mast"><h1>收件箱</h1><span>lin@polaris.example</span></div>
+      <label class="d-search">
+        <svg class="pv-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg>
+        <input type="search" id="query" placeholder="搜索示例邮件" autocomplete="off" aria-label="搜索示例邮件">
+      </label>
+      <div class="pv-listbar"></div>
+      <div id="mails"></div>
+      <div class="d-end" role="status"></div>
+    </section>
+
+    <section id="layout-content" aria-label="通信台与信件">
+      <header class="d-tools">
+        <button type="button" class="pv-button d-back">‹　收件箱</button>
+        <strong id="page-name">个人邮件系统</strong>
+        <span class="d-flex"></span>
+        <button type="button" id="answer" class="pv-button" hidden>回复</button>
+        <button type="button" id="home-desk" class="pv-button"></button>
+        <span class="d-mark">样例数据　本页不收发邮件</span>
+      </header>
+        <div class="pv-surface"></div>
+        <article class="frame-content" hidden>
+          <div id="message-header">
+            <h2 class="subject"></h2>
+            <div class="header-summary"></div>
+            <div class="header-links"></div>
+          </div>
+          <div class="d-attachment" hidden></div>
+          <div id="messagebody"><div class="message-part"><div class="pre"></div></div></div>
+        </article>
+        <section id="compose-content" hidden>
+          <div class="d-form">
+            <label id="compose_to">收件人<input id="to" autocomplete="off" placeholder="示例收件人"></label>
+            <label>主题<input id="compose-subject" autocomplete="off" placeholder="填写邮件主题"></label>
+            <div id="composebodycontainer">
+              <textarea id="composebody" autocomplete="off" aria-label="邮件正文" placeholder="从任务信笺开始，或直接撰写内容。"></textarea>
+            </div>
+            <div id="attachment-list"><button class="pv-button" id="sample-file" type="button"></button></div>
+            <div class="d-reminder">离线练习，草稿仅在本页保留。刷新页面后清空。</div>
+          </div>
+        </section>
+    </section>
+  </main>
+
+  <template id="d-help">
+    <section class="pv-sheet">
+      <div class="pv-index"><i></i>POLARIS-VI &nbsp;/&nbsp; WEBMAIL</div>
+      <h2>体验指南</h2>
+      <p>这里有 15 封虚构的观测站来信。所有操作都在本页完成，不会连接邮箱或发送邮件。</p>
+      <h3>01　全球通信台</h3>
+      <p>点地图或城市名更换对时地点。拖动刻度，观察同一时刻三地的昼夜。用「对时」指定当地时间，或用「建议时段」找出较合适的半小时，再复制时间或下载日程。</p>
+      <h3>02　阅读模式</h3>
+      <p>点一封来信，打开「阅读模式」调节字号。最后一封手册适合试试阅读进度条。按 Esc 返回。</p>
+      <h3>03　任务信笺</h3>
+      <p>点「写信」选择会议邀请，用「下一处待填」跳到时间一栏，再点「对时」填入三地时间。点「发前检查」查看还有哪些地方待补充。</p>
+      <p>这是独立体验页。正式主题沿用 Roundcube 的登录、邮件、联系人、设置和投递功能。</p>
+    </section>
+  </template>
+  <script src="../skins/polaris/controls.js"></script>
+  <script src="../skins/polaris/time.js"></script>
+  <script src="../skins/polaris/atlas.js"></script>
+  <script src="../skins/polaris/map.js"></script>
+  <script src="../skins/polaris/desk.js"></script>
+  <script src="../skins/polaris/reading.js"></script>
+  <script src="../skins/polaris/writer.js"></script>
+  <script src="letters.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

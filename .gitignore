@@ -40,3 +40,15 @@ skins/elastic/styles/_variables.less
 
 # PHPUnit cache
 /tests/.phpunit.result.cache
+
+# Prebuilt assets from the matching Roundcube Complete archive.
+/program/js/*.min.js
+/plugins/*/*.min.js
+/plugins/jqueryui/themes/elastic/*.min.css
+/plugins/markdown_editor/skins/elastic/styles/*.min.css
+/skins/elastic/ui.min.js
+/skins/elastic/styles/*.min.css
+/*-交互体验.html
+/dist/
+/.env
+/.env.*
