@@ -5,6 +5,9 @@
   const zh = /^zh\b|^zh_/i.test(lang);
   const t = (cn, en) => zh ? cn : en;
   const paths = {
+    orbit: '<path d="M4 15 9 4l10 5-3 11L4 15Z M9 4l7 16"/><g fill="currentColor"><circle cx="4" cy="15" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="19" cy="9" r="1.5"/><circle cx="16" cy="20" r="1.5"/></g>',
+    pace: '<path d="M3 5h18M3 19h18M3 10h8M3 14h6"/><path fill="currentColor" d="m15 9 5 3-5 3z"/>',
+    stamp: '<path d="M3 3h4q2 3 4 0h2q2 3 4 0h4v4q-3 2 0 4v2q-3 2 0 4v4h-4q-2-3-4 0h-2q-2-3-4 0H3v-4q3-2 0-4v-2q3-2 0-4Z"/><path d="M8 15l3-4 2 2 2-3 2 5Z"/>',
     globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.25" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
     calendar: '<path d="M3 5h18v16H3zM7 3v5m10-5v5M3 11h18M7 15h2m2 0h2m2 0h2"/>',

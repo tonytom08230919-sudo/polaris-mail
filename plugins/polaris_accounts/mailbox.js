@@ -133,6 +133,7 @@
         b.setAttribute('aria-pressed',String(key===filter));
         filters.append(b);
       }
+      window.PolarisOrbit?.attach(filters,list);
       if(window.PolarisDesk)filters.append(btn('pa-clock',t('通信时钟','World time'),()=>window.PolarisDesk.create().open(),'globe',true));
     }
     async function load(reset=false,keepView=false) {
@@ -366,11 +367,15 @@
           b.title=t('移除附件','Remove attachment');files.append(b);
         });
       }
-      upload.addEventListener('change',()=>{
-        const next=[...draft.files,...Array.from(upload.files)];upload.value='';
-        if(next.length>10 || next.reduce((n,f)=>n+f.size,0)>fileCap){say(errorText('upload'),true);return;}
+      function addFiles(incoming) {
+        if(!alive || !edit.isConnected || draft.busy)return false;
+        const next=[...draft.files,...incoming];
+        if(next.length>10 || next.reduce((n,f)=>n+f.size,0)>fileCap){say(errorText('upload'),true);return false;}
         draft.files=next;drawFiles();remember();
-      });
+        return true;
+      }
+      upload.addEventListener('change',()=>{addFiles(upload.files);upload.value='';});
+      writer.addPostmark=file=>addFiles([file]);
       drawFiles();
       if(window.PolarisWriter)window.PolarisWriter.attach(area,writer);
       remember();

@@ -4,6 +4,8 @@
 
 [安装与升级](docs/POLARIS.md) · [Google 授权](docs/POLARIS.md#接入-gmail) · [收件箱接口](docs/POLARIS.md#收件箱接口) · [主题说明](skins/polaris/README.md)
 
+在组织邮箱和 Gmail 中都可以试试新版工具。在列表点「星图」浏览本页来信，在「阅读模式」里逐段读长信，或在写信时点「邮戳」制作带城市、日期和题字的纪念图片。三项功能均在浏览器内处理。
+
 开发测试和打包流程见源码目录中的 `tests/Polaris/README.md`。完整安装包仅提供运行所需内容。
 
 ### 从源码准备运行环境

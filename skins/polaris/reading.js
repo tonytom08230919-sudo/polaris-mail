@@ -25,7 +25,9 @@
     more.setAttribute('aria-label', t('放大正文', 'Zoom in'));
     normal.title = t('恢复原始大小', 'Reset to 100%');
     exit.title = t('退出阅读模式 (Esc)', 'Exit reading mode (Esc)');
-    bar.append(less, normal, more, exit);
+    bar.append(less, normal, more);
+    const stopPace = window.PolarisPace?.attach(bar, body);
+    bar.append(exit);
     const progress = bar.querySelector('.pv-progress');
     scroll.before(bar);
 
@@ -77,6 +79,7 @@
         resize();
         exit.focus({preventScroll:true});
       } else {
+        stopPace?.();
         siblings.forEach(el => { el.inert = false; });
         siblings = [];
         document.removeEventListener('keydown', escape, true);

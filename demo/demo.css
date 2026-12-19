@@ -66,6 +66,7 @@ button,input,textarea { font:inherit; }
 .d-form #composebodycontainer textarea#composebody { width:100%; height:auto; min-height:200px; flex:1; resize:none; background:var(--pv-reading); border:1px solid var(--pv-line); color:inherit; }
 .d-form :is(textarea,input):focus { outline:1px solid var(--pv-verm); }
 .d-form #sample-file { margin-top:12px; color:var(--pv-verm); min-height:36px; }
+.d-form .d-post-file { display:flex; min-height:36px; font-size:12px; white-space:normal; overflow-wrap:anywhere; }
 .d-reminder { color:var(--pv-sub); font-size:12px; margin-top:8px; }
 .pv-sheet h3 { margin:20px 0 4px; font-size:15px; }
 .pv-sheet h3 + p { margin-top:4px; }

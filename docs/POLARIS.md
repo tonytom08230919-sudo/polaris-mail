@@ -27,6 +27,10 @@ $config['session_samesite'] = 'Lax';
 
 浏览器从 Google 顶层跳转回来时需要原登录会话。使用 `SameSite=Strict` 或对回调路径错误重写时可能无法取回会话。开启 `use_secure_urls` 时保留 Roundcube 的服务器重写规则。插件会为该会话发起的授权回调转入正确的安全路径，Google 端仍登记下面的固定地址。
 
+## 从 1.7.7-pv.1 更新界面
+
+现有 Polaris-VI `1.7.7-pv.1` 站点可使用 `1.7.7-pv.2-update-from-pv.1.zip`。先备份 `skins/polaris/` 和 `plugins/polaris_accounts/mailbox.js`，保留自行修改过的文件以便合并。把增量包解压到 Roundcube 根目录，与现有 `skins/` 和 `plugins/` 合并，随后刷新站点的模板、静态资源和浏览器缓存。无需执行数据库升级或重新绑定 Gmail。验证时可按[主题说明](../skins/polaris/README.md)依次试用星图、速读、邮戳。回退时恢复上述备份并刷新缓存。
+
 ## 从已有站点升级
 
 - 先备份数据库、站点文件、配置和已有密钥。把完整分支放入新目录。若原版不是 1.7.7，先核对[上游升级说明](UPGRADING.md)，在测试副本完成相应的 Roundcube 核心升级，保留原有插件依赖和 `db_prefix`。

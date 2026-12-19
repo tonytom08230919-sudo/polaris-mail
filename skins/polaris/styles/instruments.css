@@ -1,0 +1,193 @@
+/* Scoped to the three optional mail tools. No selectors inside the letter. */
+.pv-dialog > .pv-instrument, .pv-dialog > .pv-orbit-panel {
+  overflow:auto; max-height:calc(93vh - 6px); max-height:calc(93dvh - 6px);
+  overscroll-behavior:contain; scrollbar-width:thin; scroll-padding-block:44px 12px;
+}
+.pv-instrument { padding:25px clamp(18px,4vw,36px); }
+.pv-instrument-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pv-instrument-actions .pv-button { padding:0 12px; min-height:40px; }
+.pv-instrument-actions .pv-main { margin-left:auto; }
+.pv-instrument-actions :is(.pv-prev,.pv-next) { width:38px; font-size:16px; padding:0; border:1px solid var(--pv-line); }
+.pv-prev svg { transform:rotate(180deg); }
+.pv-ordinal { font:600 13px/1 var(--pv-mono); white-space:nowrap; }
+.pv-dialog .pv-instrument label { display:block; color:var(--pv-sub); font-size:13px; margin:0; }
+.pv-instrument label :is(input,select) { margin-top:5px; }
+.pv-instrument-actions .pv-main .pv-icon { margin-left:3px; }
+
+/* Current page chart */
+:is(.pv-listbar,.pa-filters) .pv-orbit {
+  color:var(--pv-verm); min-height:38px; margin-left:auto; padding:0 7px; font-weight:600; gap:4px;
+}
+.pv-listbar .pv-orbit + .pv-globe,.pa-filters .pv-orbit + .pa-clock { margin-left:0; }
+.pa-filters:has(.pv-orbit) .pa-filter { padding-inline:7px; }
+.pv-orbit .pv-icon { width:17px; height:17px; }
+@container pv-list (max-width:392px) {
+  .pv-listbar:has(.pv-orbit) { padding-inline:4px; }
+  .pv-listbar:has(.pv-orbit) .pv-button { padding-inline:6px; gap:4px; font-size:12px; }
+}
+@container pv-list (max-width:323px) {
+  .pv-listbar:has(.pv-orbit) .pv-button { padding-inline:4px; }
+  .pv-listbar .pv-orbit .pv-icon { display:none; }
+}
+@container pv-list (max-width:282px) {
+  .pv-listbar:has(.pv-orbit) { flex-wrap:wrap; }
+  .pv-listbar:has(.pv-orbit) .pv-button { min-height:30px; }
+}
+.pv-dialog.pv-orbit-dialog { width:min(884px,95vw); }
+.pv-orbit-panel { display:grid; grid-template-columns:minmax(0,1.32fr) minmax(325px,1fr); }
+.pv-sky {
+  position:relative; align-self:center; width:100%; aspect-ratio:1; isolation:isolate;
+  background:radial-gradient(ellipse at 48% 49%, #243236 0%, #152329 42%, #0f191e 88%);
+  box-shadow:0 0 0 100vh #0f191e; clip-path:inset(-100vh 0); color:#ffedc9;
+}
+.pv-sky > svg { display:block; width:96%; height:96%; margin:2%; position:absolute; }
+.pv-sky-page { position:absolute; top:14px; left:15px; font:600 11px/1 var(--pv-mono); color:#becaca; letter-spacing:.04em; z-index:1; }
+.pv-sky-page select.pv-map-select {
+  color:#fff2ce; background:#152329; border:1px solid #829696; padding:0 4px; height:32px;
+  font:600 11px/1 var(--pv-mono); width:auto;
+}
+.pv-sky-key { position:absolute; inset:auto 15px 12px; display:flex; justify-content:space-between; pointer-events:none; }
+.pv-sky-key span { display:flex; gap:6px; align-items:center; font:500 12px/1.3 var(--pv-sans); color:#fff2ce; }
+.pv-sky-key span:first-child { color:#ff9277; }
+.pv-sky-key i { width:8px; height:8px; border-radius:50%; background:#ff7654; }
+.pv-points { position:absolute; inset:2%; }
+.pv-points .pv-point {
+  position:absolute; transform:translate(-50%,-50%); width:10%; height:10%; max-width:46px; max-height:46px;
+  border-radius:50%; color:#fff2ce; font:600 12px/1 var(--pv-mono); transition:box-shadow .2s;
+}
+.pv-points .pv-point.pv-unseen { color:#ff7654; }
+.pv-points .pv-point i { background:currentColor; width:9px; height:9px; box-shadow:0 0 10px currentColor; border-radius:50%; }
+.pv-points .pv-unseen i { outline:1px solid #ff765485; outline-offset:3px; }
+.pv-points .pv-point .pv-icon { width:22px; height:22px; filter:drop-shadow(0 0 5px currentColor); }
+.pv-points .pv-point span { position:absolute; top:0; left:79%; text-shadow:1px 1px 3px #0f191e; }
+.pv-points .pv-point[aria-pressed=true] { box-shadow:inset 0 0 0 1.5px #ff7454,inset 0 0 0 6px #ff745428; }
+.pv-points .pv-point:not(:disabled):hover { color:white; background:#f4e1c42b; }
+.pv-points .pv-point:focus-visible { outline:2px dotted #fff2ce; outline-offset:2px; }
+.pv-orbit-detail { display:flex; flex-direction:column; gap:16px; padding:32px 28px 28px; min-width:0; z-index:1; }
+.pv-orbit-detail h2 { margin:0 0 3px; font-size:30px; }
+.pv-orbit-tabs { display:flex; gap:5px; border-bottom:1px solid var(--pv-key); }
+.pv-orbit-tabs .pv-button { min-height:39px; padding:0 8px; color:var(--pv-sub); }
+.pv-orbit-tab[aria-pressed=true] { color:var(--pv-verm); box-shadow:inset 0 -3px var(--pv-verm); }
+.pv-orbit-card { flex:1; overflow-wrap:anywhere; padding:5px 0; }
+.pv-orbit-card bdi { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:3; margin-top:8px; font-size:16px; }
+.pv-orbit-card bdi:first-of-type { -webkit-line-clamp:1; font-size:22px; font-weight:bold; }
+.pv-orbit-meta { color:var(--pv-verm); font:600 13px/1.5 var(--pv-mono); white-space:pre-wrap; }
+.pv-orbit-detail .pv-instrument-actions { padding-top:17px; border-top:1px solid var(--pv-line); }
+@media (max-width:810px) {
+  .pv-orbit-detail { padding:24px 16px 16px; gap:10px; }
+  .pv-orbit-detail h2 { font-size:24px; }
+}
+@media (max-width:700px) {
+  .pv-dialog.pv-orbit-dialog { width:min(96vw,438px); }
+  .pv-orbit-panel { display:flex; flex-direction:column; gap:8px; padding:12px 14px 14px; }
+  .pv-orbit-detail { display:contents; }
+  .pv-orbit-detail .pv-index { display:none; }
+  .pv-orbit-detail h2 { margin:0; font-size:20px; }
+  .pv-orbit-tabs { border:0; }
+  .pv-orbit-tabs .pv-button { min-height:33px; }
+  .pv-sky { order:1; max-width:min(100%,max(268px,43vh)); flex:none; clip-path:inset(0 -100px); }
+  .pv-sky-page { font-size:10px; top:10px; left:5px; }
+  .pv-sky-key { inset:auto 5px 7px; }
+  .pv-sky-key span { font-size:11px; }
+  .pv-sky-page select.pv-map-select { font-size:10px; height:26px; padding:0; }
+  .pv-points .pv-point { font-size:10px; }
+  .pv-points .pv-point i { width:7px; height:7px; }
+  .pv-points .pv-point .pv-icon { width:17px; height:17px; }
+  .pv-orbit-card { order:2; flex:none; padding:3px 0; }
+  .pv-orbit-card bdi,.pv-orbit-card bdi:first-of-type { margin-top:3px; font-size:15px; }
+  .pv-orbit-card bdi:first-of-type { font-size:17px; }
+  .pv-orbit-meta { font-size:12px; }
+  .pv-orbit-detail .pv-instrument-actions { order:3; gap:5px; padding-top:10px; }
+  .pv-orbit-detail .pv-instrument-actions .pv-button { padding:0 8px; }
+}
+@media (min-width:590px) and (max-height:499px) {
+  .pv-dialog.pv-orbit-dialog { width:min(96vw,752px); }
+  .pv-orbit-panel {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(293px,1.05fr); padding:0; gap:0;
+  }
+  .pv-sky { order:0; clip-path:inset(-100vh 0); max-width:100%; }
+  .pv-orbit-detail { display:flex; padding:10px 14px; gap:6px; }
+  .pv-orbit-detail .pv-index { display:none; }
+  .pv-orbit-detail h2 { font-size:20px; margin:0; }
+  .pv-orbit-detail .pv-instrument-actions { padding-top:7px; gap:4px; }
+  .pv-orbit-detail .pv-instrument-actions .pv-button { padding-inline:8px; }
+  .pv-orbit-card bdi { font-size:14px; margin-top:4px; }
+  .pv-orbit-card bdi:first-of-type { font-size:16px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pv-sky .pv-bearing { animation:pv-signal .45s ease-out; }
+  @keyframes pv-signal { from { stroke-dasharray:0 230; } to { stroke-dasharray:230 0; } }
+}
+
+/* The reading controls live in the message frame and work at its width. */
+.pv-reader .pv-pace { color:var(--pv-verm); margin-left:10px; font-size:14px; }
+@media (max-width:540px) {
+  .pv-reader:has(.pv-pace) .pv-index { display:none; }
+  .pv-reader .pv-pace { margin-left:auto; }
+  .pv-reader:has(.pv-pace) { padding-inline:6px; gap:1px; }
+}
+@media (max-width:354px) {
+  .pv-reader:has(.pv-pace) .pv-button { padding-inline:5px; min-width:35px; font-size:13px; }
+}
+.pv-dialog.pv-pace-dialog { width:min(716px,95vw); }
+.pv-pace-stage {
+  position:relative; margin-top:24px; padding:26px 0; border-block:1px solid var(--pv-key);
+  display:flex; align-items:center; min-height:clamp(185px,33vh,270px);
+}
+.pv-pace-stage .pv-ordinal {
+  position:absolute; top:0; right:0; color:white; background:var(--pv-red); padding:6px 10px;
+  letter-spacing:.04em;
+}
+.pv-phrase {
+  padding:12px 0; font:600 clamp(20px,3.4vw,30px)/1.67 var(--pv-sans); letter-spacing:.022em;
+  overflow-wrap:anywhere; text-wrap:balance; text-align:start;
+}
+.pv-pace-meter { position:absolute; bottom:-1px; height:3px; width:100%; background:var(--pv-verm); transform-origin:left; }
+.pv-ahead { display:flex; gap:14px; align-items:baseline; margin:14px 0 6px; color:var(--pv-sub); }
+.pv-ahead span { color:var(--pv-verm); font-size:13px; font-weight:600; flex:none; }
+.pv-ahead bdi { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pv-pace-panel input.pv-pace-seek {
+  accent-color:var(--pv-red); cursor:pointer; margin:0 0 12px; background:none; border:0; padding:0;
+}
+.pv-pace-panel .pv-play { margin:0; min-width:102px; }
+.pv-pace-panel select.pv-speed { margin-left:auto; width:auto; height:40px; }
+@media (max-width:480px) {
+  .pv-pace-panel .pv-play { margin-left:auto; }
+  .pv-pace-panel select.pv-speed { width:100%; }
+  .pv-pace-stage { margin-top:16px; }
+}
+
+/* Postmark studio */
+.pv-writing:has(.pv-postmark) .pv-button:last-child { margin-right:0; }
+.pv-dialog.pv-post-dialog { width:min(784px,95vw); }
+.pv-print { margin:20px 0 0; padding:clamp(12px,2vw,23px); background:#252624; }
+.pv-print canvas { width:100%; height:auto; display:block; filter:drop-shadow(1px 3px 3px #09080680); }
+.pv-editions { display:flex; border-bottom:1px solid var(--pv-key); }
+.pv-editions .pv-edition { flex:1; min-height:45px; font-size:14px; color:var(--pv-sub); }
+.pv-editions .pv-edition[aria-pressed=true] { color:var(--pv-verm); box-shadow:inset 0 -3px var(--pv-verm); }
+.pv-post-fields { margin-top:18px; display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:14px; }
+.pv-post-fields label { min-width:0; }
+.pv-post-hint,.pv-post-status { margin:13px 0; font-size:13px; color:var(--pv-sub); }
+.pv-post-status { color:var(--pv-verm); }
+.pv-post-panel .pv-instrument-actions { padding-top:14px; border-top:1px solid var(--pv-line); }
+@media (max-width:640px) {
+  .pv-post-fields { grid-template-columns:minmax(0,1fr) minmax(139px,1fr); gap:10px; margin-top:13px; }
+  .pv-post-fields label:last-child { grid-column:1/-1; }
+  .pv-post-fields :is(input,select) { padding-inline:5px; }
+  .pv-editions .pv-edition { font-size:12px; white-space:normal; }
+  .pv-instrument-actions .pv-save-post { padding-inline:4px; }
+  .pv-post-panel .pv-instrument-actions .pv-main { padding-inline:9px; }
+  .pv-writing:has(.pv-postmark) .pv-button { font-size:12px; padding-inline:5px; }
+}
+@media (max-width:380px) {
+  .pv-writing:has(.pv-postmark) .pv-button .pv-icon { display:none; }
+  .pv-post-panel.pv-instrument { padding-inline:12px; }
+  .pv-post-fields select.pv-post-city { padding-inline:3px; font-size:12px; }
+}
+@media (max-height:620px) and (max-width:480px) {
+  .pv-post-panel.pv-instrument { padding-block:16px; }
+  .pv-post-panel h2 { font-size:21px; margin-top:5px; }
+  .pv-post-panel .pv-print { margin-top:10px; padding:8px; }
+  .pv-post-hint,.pv-post-status { margin-block:8px; }
+  .pv-post-panel .pv-instrument-actions { padding-top:8px; }
+}

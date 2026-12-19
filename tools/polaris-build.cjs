@@ -6,7 +6,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const version='1.7.7', tag='3b774bc6272db5eeb680a802d83eb75d86a6fbb6';
 const digest='cc9358a27cda7b3e62c4b6758897bc0f132fe58420d02b2e842be7e10a1dd3fb';
-const name='roundcubemail-polaris-'+version+'-pv.1';
+const name='roundcubemail-polaris-'+version+'-pv.2';
 const [mode,input,directory]=process.argv.slice(2);
 const run=(command,args,opts={})=>execFileSync(command,args,{cwd:root,windowsHide:true,maxBuffer:32*1024*1024,...opts});
 const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');

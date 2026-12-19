@@ -42,6 +42,12 @@
         sync();
       }
     }
+    window.PolarisOrbit?.attach(bar, list, (row, uid) => {
+      const messages = rcmail.message_list;
+      if (rcmail.busy || !uid || row.uid !== uid || messages?.rows[uid]?.obj !== row) return;
+      messages.select(uid);
+      if (!rcmail.env.contentframe) rcmail.msglist_dbl_click(messages);
+    });
     if (window.PolarisDesk) {
       const desk = window.PolarisDesk.create();
       const surface = element('div', 'pv-surface');

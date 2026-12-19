@@ -231,6 +231,13 @@
       button('pv-time', icon('globe') + t('全球对时', 'World time'), openDesk),
       button('pv-check', icon('list') + t('发前检查', 'Check draft'), check)
     );
+    let attachPostmark = app?.addPostmark;
+    if (app === window.rcmail && app?.env.compose_id && app.file_upload) {
+      const composeId = app.env.compose_id;
+      attachPostmark = file => field.isConnected && app.env.compose_id === composeId && usable() &&
+        app.file_upload([file], {_id:composeId}, {name:'_attachments[]', action:'upload'});
+    }
+    window.PolarisPostmark?.attach(tools, attachPostmark);
     host.before(tools);
     host.before(status);
   }

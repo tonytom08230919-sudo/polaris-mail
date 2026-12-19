@@ -3,16 +3,22 @@
   <roundcube:if condition="env:task == 'mail' || env:task == 'polaris'" />
     <script src="/controls.js"></script>
     <roundcube:if condition="env:action == 'show' || env:action == 'preview'" />
+      <script src="/pace.js"></script>
       <script src="/reading.js"></script>
     <roundcube:elseif condition="!env:framed || env:extwin" />
       <script src="/time.js"></script>
       <script src="/atlas.js"></script>
       <script src="/map.js"></script>
       <script src="/desk.js"></script>
+      <roundcube:if condition="env:action != 'compose'" />
+        <script src="/orbit.js"></script>
+      <roundcube:endif />
       <roundcube:if condition="env:task == 'polaris'" />
+        <script src="/pace.js"></script>
         <script src="/reading.js"></script>
       <roundcube:endif />
       <roundcube:if condition="env:action == 'compose' || env:task == 'polaris'" />
+        <script src="/postmark.js"></script>
         <script src="/writer.js"></script>
       <roundcube:endif />
     <roundcube:endif />

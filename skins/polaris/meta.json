@@ -1,6 +1,6 @@
 {
     "name": "北极星 · Polaris-VI",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "extends": "elastic",
     "author": "Polaris-VI",
     "license": "CC BY-SA 3.0",

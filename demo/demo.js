@@ -51,6 +51,7 @@
     return b;
   });
   const toggle = button('pv-globe',icon('globe')+'通信台',showDesk);
+  window.PolarisOrbit?.attach(bar, sidebar);
   bar.append(toggle);
   q('#desk').innerHTML = icon('globe')+'通信台';
   q('#desk').onclick = showDesk;
@@ -93,7 +94,7 @@
   }
 
   function setMode(next) {
-    if (mode === 'write') drafts.set(composing, {values:fields.map(f=>f.value),file:!!attachments.env.attachments.demo});
+    if (mode === 'write') drafts.set(composing, {values:fields.map(f=>f.value),files:attachments.env.attachments});
     mode = layout.dataset.view = next;
     q('#home').setAttribute('aria-pressed',String(mode !== 'write'));
     q('#answer').hidden = mode !== 'read';
@@ -120,9 +121,26 @@
     article.scrollTop = 0;
   }
   function updateFile(file) {
-    attachments.env.attachments = file ? {demo:{complete:true}} : {};
+    const files = attachments.env.attachments;
+    if (file) files.demo = {complete:true};
+    else delete files.demo;
     q('#sample-file').innerHTML = icon('clip') + (file ? '移除示例附件　报告.txt' : '添加示例附件');
+    q('#attachment-list').replaceChildren(q('#sample-file'));
+    for (const [id, item] of Object.entries(files)) {
+      if (id === 'demo') continue;
+      const remove = button('d-post-file', icon('close'), () => {delete files[id]; updateFile(!!files.demo);});
+      remove.append(item.name);
+      remove.title = '移除附件';
+      q('#attachment-list').append(remove);
+    }
   }
+  attachments.addPostmark = file => {
+    if (mode !== 'write') return false;
+    const files = attachments.env.attachments;
+    files[file.name] = {complete:true, name:file.name};
+    updateFile(!!files.demo);
+    return true;
+  };
   function compose(m) {
     const id = m ? m.id : -1;
     setMode('write');
@@ -135,7 +153,8 @@
     ] : ['', '', '']);
     fields.forEach((f,i) => {f.value = values[i];});
     fields[2].dispatchEvent(new Event('input'));
-    updateFile(draft?.file);
+    attachments.env.attachments = draft?.files || {};
+    updateFile(!!draft?.files.demo);
     composer.scrollTop = 0;
     const target = fields[m || values[0] ? 2 : 0];
     target.focus({preventScroll:true});

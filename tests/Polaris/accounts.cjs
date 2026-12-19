@@ -286,7 +286,13 @@ async function ui() {
   await p.click('.pa-entry[data-account="'+north+'"] .pa-open');
   await p.waitForSelector('.pa-letter');
   await shot(p,'list');
-  await p.click('[data-message="letter1"] .pa-letter');
+  if (run === 'ui') {
+    await p.click('.pv-orbit');
+    assert.equal(await p.locator('.pv-point').count(),await p.locator('.pa-row').count());
+    assert((await p.locator('.pv-orbit-card').textContent()).includes(await p.locator('.pa-letter-subject').first().textContent()));
+    await shot(p,'gmail-orbit');
+    await p.click('.pv-orbit-open');
+  } else await p.click('[data-message="letter1"] .pa-letter');
   await p.waitForSelector('.pa-text');
   await shot(p,'read');
   await p.click('.pa-reply');
@@ -296,6 +302,11 @@ async function ui() {
   assert.equal(await p.inputValue('#compose-to'),'jy.lin@field.example');
   await p.fill('.pa-body','收到。附件是最新记录。');
   await p.setInputFiles('.pa-upload input',{name:'时间表.csv',mimeType:'text/csv',buffer:Buffer.from('date,01')});
+  await p.click('.pv-postmark');
+  await p.locator('.pv-edition').nth(1).click();
+  await shot(p,'gmail-stamp');
+  await p.click('.pv-add-post');
+  await p.locator('.pa-files .pa-file').nth(1).waitFor();
   await p.click('.pv-check');await p.waitForSelector('.pv-rollup');
   assert((await p.locator('.pv-rollup').innerText()).includes('未发现'));
   await p.keyboard.press('Escape');
@@ -308,6 +319,10 @@ async function ui() {
   assert((await p.locator('.pa-text').innerText()).includes('第二邮箱'));
   await p.click('.pv-focus');
   await p.waitForSelector('.pa-view.pv-reading');
+  await p.click('.pv-pace');
+  assert((await p.locator('.pv-phrase').textContent()).length);
+  await p.keyboard.press('Escape');
+  await p.locator('.pv-pace-dialog').waitFor({state:'detached'});
   await p.click('.pv-more');await p.keyboard.press('Escape');
   await p.locator('.pa-view.pv-reading').waitFor({state:'detached'});
   await p.click('.pa-compose');
@@ -317,14 +332,15 @@ async function ui() {
   await p.click('.pa-pick[data-account="'+north+'"]');
   await p.click('.pa-draft-link');
   assert.equal(await p.inputValue('.pa-body'),'收到。附件是最新记录。');
-  assert.equal(await p.locator('.pa-files .pa-file').count(),1);
+  assert.equal(await p.locator('.pa-files .pa-file').count(),2);
+  assert.match(await p.locator('.pa-files .pa-file').last().textContent(),/Polaris-VI-.*-02\.png/);
   await p.click('.pa-switch');
   await p.click('.pa-pick[data-account=primary]');
   const [main]=await Promise.all([p.context().waitForEvent('page'),p.click('.pa-choices .pa-primary')]);
   await main.waitForSelector('#messagelist tbody tr');
   await main.close();
   assert.equal(await p.inputValue('.pa-body'),'收到。附件是最新记录。');
-  assert.equal(await p.locator('.pa-files .pa-file').count(),1);
+  assert.equal(await p.locator('.pa-files .pa-file').count(),2);
   await p.click('.pa-send');
   await shot(p,'confirm');
   assert((await p.locator('.pa-check-address').textContent()).includes('lin.field@gmail.example'));
@@ -333,6 +349,7 @@ async function ui() {
   assert.equal(state().sent.length,1);
   assert.equal(state().sent[0].who,'north');
   assert(Buffer.from(state().sent[0].raw,'base64url').toString().includes(Buffer.from('date,01').toString('base64')));
+  assert(Buffer.from(state().sent[0].raw,'base64url').toString().includes('iVBORw0KGgo'));
   await p.click('.pa-alert button');
   await p.click('#taskmenu a.compose');
   await p.waitForSelector('.pa-body');

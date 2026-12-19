@@ -11,6 +11,7 @@ node tools/pack-demo.cjs
 node --test tests/Polaris/time.test.cjs
 node tests/Polaris/demo.cjs chrome
 node tests/Polaris/accounts-demo.cjs
+node tests/Polaris/instruments.cjs
 node tests/Polaris/accounts.cjs 1.7.7 api
 node tests/Polaris/accounts.cjs 1.7.7 upgrade
 node tests/Polaris/accounts.cjs 1.7.7 prefix
@@ -30,7 +31,8 @@ node tests/Polaris/roundcube.cjs 1.7.7 all
 | `disabled` | Google 未配置时组织邮箱和收件箱接口仍可用 |
 | `secure` | 用本机测试路由模拟上游 `use_secure_urls` 前缀重写，检查固定地址回调 |
 | `ui` | 绑定两个示例邮箱、切换及隔离草稿、带附件回复、打开组织邮箱新标签页、下载、归档和恢复、跨标签页解绑、重新登录、夜间模式及窄屏显示 |
-| `roundcube.cjs` | 组织登录、筛选、对时、日历、信笺、纯文本、TinyMCE、阅读模式和移动布局 |
+| `roundcube.cjs` | 组织登录、筛选、对时、日历、信笺、纯文本、TinyMCE、星图选信、阅读框内速读、原生附件上传和移动布局 |
+| `instruments.cjs` | 离线验证星图翻页与过期列表、Unicode 分段和自动推进、三种 PNG 的文件头和尺寸、切换账户时的附件隔离 |
 
 测试范围限于本地浏览器、模拟邮件服务和 SQLite。WebKit 测试使用 Windows 版引擎，窄屏和触控采用模拟设备。真实 OAuth 客户端、外部投递、生产代理、MySQL 和 PostgreSQL 仍需部署方验证。
 
