@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        请先[搜索已有建议](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/issues?q=is%3Aissue)。示例和截图请使用虚构数据，去掉真实账号、站点信息和邮件内容。涉及漏洞请按[安全反馈指南](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/SECURITY.md)私下报告。
+        请先[搜索已有建议](https://github.com/tonytom08230919-sudo/polaris-mail/issues?q=is%3Aissue)。示例和截图请使用虚构数据，去掉真实账号、站点信息和邮件内容。涉及漏洞请按[安全反馈指南](https://github.com/tonytom08230919-sudo/polaris-mail/blob/polaris/docs/SECURITY.md)私下报告。
   - type: textarea
     id: motivation
     attributes:

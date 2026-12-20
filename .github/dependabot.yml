@@ -2,15 +2,24 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
+    groups:
+      workflow-dependencies:
+        patterns: ["*"]
     schedule:
       interval: "weekly"
   - package-ecosystem: "composer"
     directory: "/"
+    groups:
+      php-dependencies:
+        patterns: ["*"]
     schedule:
       interval: "weekly"
     versioning-strategy: "widen"
   - package-ecosystem: "npm"
     directory: "/"
+    groups:
+      frontend-dependencies:
+        patterns: ["*"]
     schedule:
       interval: "weekly"
     versioning-strategy: "widen"

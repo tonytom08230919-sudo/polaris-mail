@@ -26,7 +26,7 @@ function notices(accounts) {
       <p><strong>图形与数据</strong>　视觉参考 Bryant-Xue 的 CCCP 主题。地图轮廓简化自 Natural Earth 公有领域数据，昼夜分界参考 NOAA 太阳位置公式。</p>
       <p><strong>组织标识</strong>　品牌与徽标归 Polaris-VI 所有。使用原徽标或重绘版均不代表获得官方背书或代表本组织的授权。</p>${plugin}
       <p><strong>项目源码与署名</strong>　可复制地址查看源码和 THIRD_PARTY_NOTICES.md。<br>
-        <code style="user-select:all">https://github.com/tonytom08230919-sudo/roundcubemail-polaris</code></p>
+        <code style="user-select:all">https://github.com/tonytom08230919-sudo/polaris-mail</code></p>
     </section>
   </template>
   <script>

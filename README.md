@@ -2,7 +2,7 @@
 
 # 北极星 · Polaris-VI Mail
 
-[Polaris-VI Mail](https://github.com/tonytom08230919-sudo/roundcubemail-polaris) 是基于 [Roundcube Webmail 1.7.7](https://github.com/roundcube/roundcubemail/tree/1.7.7) 的组织邮件客户端。成员用已有的组织邮箱登录，可选接入多个个人 Gmail，在同一界面切换收件箱和发件身份。
+[Polaris-VI Mail](https://github.com/tonytom08230919-sudo/polaris-mail) 是基于 [Roundcube Webmail 1.7.7](https://github.com/roundcube/roundcubemail/tree/1.7.7) 的组织邮件客户端。成员用已有的组织邮箱登录，可选接入多个个人 Gmail，在同一界面切换收件箱和发件身份。
 
 [安装与升级](docs/POLARIS.md) · [接入 Gmail](docs/POLARIS.md#接入-gmail) · [主题指南](skins/polaris/README.md) · [安全反馈](docs/SECURITY.md) · [许可与署名](THIRD_PARTY_NOTICES.md)
 
@@ -38,7 +38,7 @@ node tools/polaris-build.cjs prepare ../roundcubemail-1.7.7-complete.tar.gz
 ## 开发与反馈
 
 - `plugins/polaris_accounts/` 实现账户接入和[单邮箱分页接口](docs/POLARIS.md#收件箱接口)，`skins/polaris/` 提供桌面与移动界面。源码中的 `tests/Polaris/README.md` 说明如何测试与打包。
-- 普通问题和功能建议请提交到[北极星分支 Issues](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/issues)，使用示例数据并隐去身份信息。潜在漏洞请按[安全反馈指南](docs/SECURITY.md)私下报告。邮箱找回、账号停用和站点配置请联系所属组织的管理员。
+- 普通问题和功能建议请提交到[北极星分支 Issues](https://github.com/tonytom08230919-sudo/polaris-mail/issues)，使用示例数据并隐去身份信息。潜在漏洞请按[安全反馈指南](docs/SECURITY.md)私下报告。邮箱找回、账号停用和站点配置请联系所属组织的管理员。
 
 ### 仓库管理员
 

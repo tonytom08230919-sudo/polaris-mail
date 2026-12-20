@@ -4,7 +4,7 @@ const {spawnSync} = require('node:child_process');
 const {existsSync} = require('node:fs');
 const {join} = require('node:path');
 
-const repo = 'tonytom08230919-sudo/roundcubemail-polaris';
+const repo = 'tonytom08230919-sudo/polaris-mail';
 const branch = '/branches/polaris';
 const winGh = join(process.env.ProgramFiles || 'C:\\Program Files', 'GitHub CLI', 'gh.exe');
 const gh = process.platform === 'win32' && existsSync(winGh) ? winGh : 'gh';

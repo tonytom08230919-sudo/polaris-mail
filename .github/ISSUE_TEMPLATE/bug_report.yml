@@ -4,13 +4,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        **涉及漏洞、越权或数据泄露，请改用[私密安全反馈](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/SECURITY.md)。** 账号找回、密码重置和投递记录请联系站点管理员。
-        请先[搜索已有问题](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/issues?q=is%3Aissue)，在标题、正文和截图中使用虚构数据。
+        **涉及漏洞、越权或数据泄露，请改用[私密安全反馈](https://github.com/tonytom08230919-sudo/polaris-mail/blob/polaris/docs/SECURITY.md)。** 账号找回、密码重置和投递记录请联系站点管理员。
+        请先[搜索已有问题](https://github.com/tonytom08230919-sudo/polaris-mail/issues?q=is%3Aissue)，在标题、正文和截图中使用虚构数据。
   - type: input
     id: version
     attributes:
       label: 版本或提交号
-      placeholder: 例如 1.7.7-pv.3
+      placeholder: 例如 1.7.7-pv.4
     validations:
       required: true
   - type: dropdown
@@ -45,4 +45,4 @@ body:
       label: 可选的脱敏错误摘要
       description: |
         只写必要的错误类型和状态码。请勿粘贴完整日志、请求头、Cookie、OAuth 回调地址、令牌、密码或密钥。
-        分享截图前，遮住地址栏、账号、邮件和附件。详见[日志脱敏](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/POLARIS.md#日志脱敏)。
+        分享截图前，遮住地址栏、账号、邮件和附件。详见[日志脱敏](https://github.com/tonytom08230919-sudo/polaris-mail/blob/polaris/docs/POLARIS.md#日志脱敏)。
