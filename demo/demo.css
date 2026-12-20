@@ -8,11 +8,13 @@ button,input,textarea { font:inherit; }
 .d-nav,#layout-list,#layout-content,.d-form { display:flex; flex-direction:column; min-height:0; min-width:0; }
 .d-nav { background:var(--pv-night); color:#f5efe1; padding:0 0 15px; }
 .d-brand { min-height:90px; display:flex; align-items:center; justify-content:center; gap:12px; padding:15px 0; }
-.d-brand img { filter:invert(1); mix-blend-mode:screen; }
+.d-brand img { filter:drop-shadow(0 1px 1px #0003); }
 .d-brand strong,.d-brand b { display:block; }
 .d-brand strong { font-size:23px; letter-spacing:.22em; line-height:1.45; }
 .d-brand b { font:700 11px/1.35 var(--pv-label); letter-spacing:.175em; }
-.d-label { display:block; margin:0 auto 25px; color:#e0d6c7; font-size:12px; letter-spacing:.2em; }
+.d-label { display:flex; align-items:center; gap:12px; margin:0 auto 25px; color:#e0d6c7; font-size:12px; letter-spacing:.1em; }
+#demo-notices { appearance:none; font:inherit; color:inherit; background:none; padding:0; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+#demo-notices:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 .d-nav .pv-button { font-size:15px; letter-spacing:.08em; min-height:52px; gap:14px; padding:0 17%; justify-content:start; }
 .d-nav .pv-button:hover,.d-nav .pv-button[aria-pressed=true] { color:white; background:#3b3832; }
 .d-nav .pv-button[aria-pressed=true] { box-shadow:inset 4px 0 #f34e32; }
@@ -74,7 +76,7 @@ button,input,textarea { font:inherit; }
   #layout { grid-template-columns:90px 304px minmax(0,1fr); }
   .d-brand div,.d-hills,#count { display:none; }
   .d-brand { min-height:66px; }
-  .d-label { font-size:11px; letter-spacing:0; margin-bottom:14px; }
+  .d-label { flex-direction:column; gap:2px; font-size:11px; letter-spacing:0; margin-bottom:14px; }
   .d-nav .pv-button { flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:68px; padding:0; font-size:12px; }
   .d-nav .pv-button.pv-main { margin:0; }
   .d-nav .pv-icon { width:19px; height:19px; }
@@ -96,7 +98,7 @@ button,input,textarea { font:inherit; }
   .d-nav #home,.d-brand,.d-nav #desk { display:none; }
   .d-nav .pv-button { flex-direction:row; gap:6px; min-height:100%; padding:0 12px; font-size:13px; letter-spacing:0; }
   .d-nav .pv-icon { height:16px; width:16px; }
-  .d-label { letter-spacing:.05em; align-self:center; margin:0 12px; font-size:12px; color:white; }
+  .d-label { align-self:center; margin:0 10px; line-height:1.35; color:white; }
   .d-mast,.d-tools { height:50px; }
   #layout-content .pv-surface { top:50px; }
   .d-nav .pv-button.pv-main { padding:0 12px; }
@@ -108,4 +110,11 @@ button,input,textarea { font:inherit; }
 @media(max-width:365px) {
   .d-nav .pv-button { padding:0 8px; }
   .d-nav .pv-button .pv-icon { display:none; }
+}
+@media(min-width:591px) and (max-height:500px) {
+  .d-nav { padding-bottom:4px; overflow-y:auto; scrollbar-width:thin; }
+  .d-brand { min-height:52px; padding-block:4px; }
+  .d-label { margin-bottom:6px; }
+  .d-hills { display:none; }
+  .d-nav .pv-button { min-height:46px; gap:2px; }
 }

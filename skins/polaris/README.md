@@ -1,6 +1,6 @@
 # 北极星 · Polaris-VI 个人邮件系统
 
-2.2 版是 Roundcube Webmail 的 Elastic 子主题。桌面版和移动版共用同一套模板。所有主题图片、地图数据与脚本都随包提供，图标字体沿用站内 Elastic 资源。
+2.3 版是 Roundcube Webmail 的 Elastic 子主题。桌面版和移动版共用同一套模板。所有主题图片、地图数据与脚本都随包提供，图标字体沿用站内 Elastic 资源。
 
 北极星分支内置邮箱账户功能。组织邮箱仍使用 Roundcube 的原生收发流程。Gmail 页共用通信台、阅读模式和写信工具。账户接入、草稿范围和部署步骤请查看[分支安装说明](../../docs/POLARIS.md)。
 
@@ -36,7 +36,7 @@
 
 ## 安装
 
-1. 保留 Roundcube 自带的 `skins/elastic/`。以 Roundcube 安装目录中的 `skins/` 为解压目标，解压 `polaris-roundcube.zip`。解压后的文件应为 `skins/polaris/meta.json`，与 `skins/elastic/meta.json` 同级。1.7 的站点入口通常位于 `public_html/`，主题目录在它的上一级。
+1. 保留 Roundcube 自带的 `skins/elastic/`。完整包已经包含主题。单独安装时，将本项目的 `skins/polaris/` 目录复制到站点的 `skins/` 下，确认 `skins/polaris/meta.json` 与 `skins/elastic/meta.json` 同级。1.7 的站点入口通常位于 `public_html/`，主题目录在它的上一级。
 2. 如果服务器配置了非空的 `$config['skins_allowed']`，在原有列表中追加 `'polaris'`。保持空列表的站点无需更改这一项。
 3. 若只想让个人账号试用，登录后进入「设置 → 选项 → 用户界面 → 界面皮肤」，选择「北极星 · Polaris-VI」并保存。若要同时启用组织登录页，在 `config/config.inc.php` 已有的 PHP 代码中设置默认皮肤。
 
@@ -71,7 +71,8 @@ $config['language'] = 'zh_CN';
 | --- | --- |
 | `templates/login.html`、`styles/access.css` | 登录页组织抬头、成员提示、表单排版和响应式海报 |
 | `images/deep-space.webp` | 登录页方形深空通信海报 |
-| `images/polaris.svg` | 站点徽标与页签图标，路径由 `meta.json` 中的 `skin_logo` 指定，会优先于站点的通用徽标 |
+| `images/polaris.svg`、`images/favicon.svg` | 全彩站点徽标与小尺寸页签图标，路径由 `meta.json` 中的 `skin_logo` 指定，会优先于站点的通用徽标 |
+| `images/orbit.svg` | 登录页的星轨背景，装饰图形不接收点击。动效跟随系统的减少动态效果设置 |
 | `images/horizon.svg`、`watermark.html` | 文件夹栏山脊与空白阅读区插图 |
 | `styles/polaris.css` | 日夜配色、邮件列表、正文间距、写信、联系人与设置 |
 | `access.js`、`interface.js` | UTC 时钟、密码显隐、界面文字。简体中文下补充常用控件译名，其他语言保留系统翻译 |
@@ -86,6 +87,6 @@ $config['language'] = 'zh_CN';
 
 - 通信台陆地轮廓由 [Natural Earth 1:110m Land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) 简化而成，采用[公有领域数据](https://www.naturalearthdata.com/about/terms-of-use/)，仅绘制陆地。昼夜分界借鉴 [NOAA 太阳位置近似公式](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)，用于对时示意。日历文件采用 [iCalendar RFC 5545](https://www.rfc-editor.org/rfc/rfc5545) 的 UTC 事件格式。
 
-- 组织名称与视觉意象参考 [Bryant-Xue / Polaris-VI](https://github.com/Bryant-Xue/Polaris-VI)。本分支的星轨信封标识为重绘图形，组织标识的权利归相应权利人。
+- 组织名称与星空意象来自 [Bryant-Xue / Polaris-VI](https://github.com/Bryant-Xue/Polaris-VI)。本项目重新绘制了站点徽标与页签图标，用北极星、信封折角和上扬的轨道呈现邮件抵达的瞬间。使用本主题不代表取得组织背书。详见[许可与署名](../../THIRD_PARTY_NOTICES.md)。
 - 视觉参考 [Bryant-Xue / CCCP Komari Theme](https://github.com/Bryant-Xue/cccp-komari-theme) 的工程纸色、斜切图形及昼夜配色。登录海报为本项目使用 OpenAI 内置图像生成工具制作，侧栏与阅读区图形为独立 SVG 绘制。
 - 主题模板基于 [Roundcube Webmail Skin “Elastic”](https://github.com/roundcube/roundcubemail/tree/1.7.7/skins/elastic)，原作者 Aleksander Machniak 和 Roundcube Webmail Team。改动包括登录页布局、样式、界面文字和插图。主题适用 [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，上文单独列出的组织标识除外。Elastic 自带 Bootstrap、Font Awesome、Roboto 等依赖仍按原许可使用。

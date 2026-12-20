@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
   <title>邮箱账户 · 北极星 Polaris-VI · 离线演示</title>
-  <link rel="icon" href="../skins/polaris/images/polaris.svg">
+  <link rel="icon" href="../skins/polaris/images/favicon.svg">
   <link rel="stylesheet" href="../skins/polaris/styles/polaris.css">
   <link rel="stylesheet" href="../skins/polaris/styles/desk.css">
   <link rel="stylesheet" href="../skins/polaris/styles/mail.css">
@@ -28,7 +28,11 @@
         <span class="header-title">通信账户管理中心</span>
         <div id="pa-tools"></div>
       </div>
-      <div class="demo-band"><b>离线演示</b><span>示例账户 · 模拟收发 · 刷新复原</span><button type="button" id="demo-mobile">夜间模式</button></div>
+      <div class="demo-band">
+        <b>离线演示</b><span><span class="demo-sample">示例账户 · </span>模拟收发 · 刷新复原</span>
+        <a id="demo-notices" href="../THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">许可与来源</a>
+        <button type="button" id="demo-mobile">夜间模式</button>
+      </div>
       <div id="pa-root" aria-label="邮箱账户"></div>
     </div>
   </main>

@@ -1,78 +1,59 @@
+<img src="skins/polaris/images/polaris.svg" width="104" alt="北极星星轨信封">
+
 # 北极星 · Polaris-VI Mail
 
-本仓库是 [Roundcube Webmail 1.7.7](https://github.com/roundcube/roundcubemail/tree/1.7.7) 的独立开发分支。登录组织邮箱后，可在「邮箱账户」接入多个 Gmail。点当前邮箱地址切换，组织邮箱继续使用原有 IMAP、SMTP、联系人及草稿功能。
+[Polaris-VI Mail](https://github.com/tonytom08230919-sudo/roundcubemail-polaris) 是基于 [Roundcube Webmail 1.7.7](https://github.com/roundcube/roundcubemail/tree/1.7.7) 的组织邮件客户端。成员用已有的组织邮箱登录，可选接入多个个人 Gmail，在同一界面切换收件箱和发件身份。
 
-[安装与升级](docs/POLARIS.md) · [Google 授权](docs/POLARIS.md#接入-gmail) · [收件箱接口](docs/POLARIS.md#收件箱接口) · [主题说明](skins/polaris/README.md)
+[安装与升级](docs/POLARIS.md) · [接入 Gmail](docs/POLARIS.md#接入-gmail) · [主题指南](skins/polaris/README.md) · [安全反馈](docs/SECURITY.md) · [许可与署名](THIRD_PARTY_NOTICES.md)
 
-在组织邮箱和 Gmail 中都可以试试新版工具。在列表点「星图」浏览本页来信，在「阅读模式」里逐段读长信，或在写信时点「邮戳」制作带城市、日期和题字的纪念图片。三项功能均在浏览器内处理。
+## 先试用
 
-开发测试和打包流程见源码目录中的 `tests/Polaris/README.md`。完整安装包仅提供运行所需内容。
-
-### 从源码准备运行环境
-
-已有完整安装包时，直接按[安装说明](docs/POLARIS.md)配置组织邮件服务。Git 源码不包含第三方运行时依赖。将 [Roundcube 1.7.7 Complete](https://github.com/roundcube/roundcubemail/releases/download/1.7.7/roundcubemail-1.7.7-complete.tar.gz) 放到仓库上一级，在仓库根目录执行以下命令。需要 Node.js 和 tar。
+在源码根目录用 Node.js 24 运行下面的命令。离线体验使用虚构邮件，无需 PHP、邮箱密码或 Google 授权，也不会投递邮件。
 
 ```sh
-node tools/polaris-build.cjs prepare ../roundcubemail-1.7.7-complete.tar.gz
 node tools/pack-demo.cjs
 ```
 
-第一条命令校验上游完整包的 SHA-256 并补齐缺少的依赖。第二条生成「多邮箱-交互体验.html」和「北极星-交互体验.html」。在浏览器中打开即可离线试用，示例消息不会投递。
+在浏览器中打开生成的 HTML 文件。
 
-### 分支维护
+| 文件 | 可以试什么 |
+| --- | --- |
+| `北极星-交互体验.html` | 在「星图」定位来信，用「阅读模式 → 逐段速读」浏览长信，写信时点「邮戳」生成纪念图片 |
+| `多邮箱-交互体验.html` | 模拟接入 Gmail、切换账号、继续各自的草稿，在发送前核对发件人 |
 
-上游基线为 `3b774bc6272db5eeb680a802d83eb75d86a6fbb6`。账户实现集中在 `plugins/polaris_accounts/`，界面位于 `skins/polaris/`。分支还集成了默认配置、建表脚本、旧库升级命令和 SQLite 前缀处理。统一收件箱已预留单账户分页协议，当前界面按邮箱分别展示。
+## 部署
 
-## Roundcube Webmail
-[roundcube.net](https://roundcube.net)
+已有 **Polaris-VI 完整安装包** 时，直接按[安装文档](docs/POLARIS.md#全新安装)配置。服务器需提供 PHP 8.1 或更高版本、支持的数据库及现有 IMAP 和 SMTP 服务。Web 根目录指向 `public_html/`。
 
-[![Tests Status](https://github.com/roundcube/roundcubemail/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/roundcube/roundcubemail/actions/workflows/tests.yml)
+从 Git 或源码 ZIP 开始时，将 [Roundcube 1.7.7 Complete](https://github.com/roundcube/roundcubemail/releases/download/1.7.7/roundcubemail-1.7.7-complete.tar.gz) 下载到仓库上一级。准备好 Node.js 24、npm 和 tar，在源码根目录执行下列命令。脚本校验完整包的 SHA-256，首次构建会通过 npm 按锁文件安装依赖，重新构建并校验 Markdown 编辑器。
 
+```sh
+node tools/polaris-build.cjs prepare ../roundcubemail-1.7.7-complete.tar.gz
+```
 
-INTRODUCTION
-------------
-Roundcube Webmail is a browser-based multilingual IMAP client with an
-application-like user interface. It provides full functionality you expect
-from an email client, including MIME support, address book, folder management,
-message searching and spell checking. Roundcube Webmail is written in PHP and
-requires the MariaDB, MySQL, PostgreSQL or SQLite database. With its plugin API it
-is easily extendable and the user interface is fully customizable using skins.
+组织邮箱保留原有的联系人、草稿和收发流程。管理员可按需配置 [Google OAuth](docs/POLARIS.md#管理员配置)。正在撰写的 Gmail 草稿与所选附件只保留在当前标签页中，刷新或离开前请另行保存。各邮箱单独展示，跨账号统一收件箱尚未启用。
 
-The code designed to run on a webserver is mainly written in PHP and Javascript.
-It includes a custom framework with an IMAP library derived from [IlohaMail][iloha]
-and requires a set of external libraries (see composer.json and jsdeps.json files).
+> **账号交接提醒**　如果要把组织邮箱交给另一位成员，建议原使用者先在「邮箱账户」解除个人 Gmail 绑定，核对授权撤销状态后再退出登录。仅更改组织邮箱密码可能保留旧授权。[交接与授权核对](docs/POLARIS.md#账号交接)
 
+## 开发与反馈
 
-RELEASES
---------
+- `plugins/polaris_accounts/` 实现账户接入和[单邮箱分页接口](docs/POLARIS.md#收件箱接口)，`skins/polaris/` 提供桌面与移动界面。源码中的 `tests/Polaris/README.md` 说明如何测试与打包。
+- 普通问题和功能建议请提交到[北极星分支 Issues](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/issues)，使用示例数据并隐去身份信息。潜在漏洞请按[安全反馈指南](docs/SECURITY.md)私下报告。邮箱找回、账号停用和站点配置请联系所属组织的管理员。
 
-Roundcubemail follows the semantic versioning rules for releases. For more details please read
-[the RELEASE_MANAGEMENT file](docs/RELEASE_MANAGEMENT.md).
+### 仓库管理员
 
+用 [GitHub CLI](https://cli.github.com/manual/gh_api) 登录管理员账号后，在源码根目录运行 `node tools/polaris-protect.cjs --check`。省略参数也只读。脚本仅管理本仓库的 `polaris` 默认分支及相关安全设置，不改变仓库可见性，Dependabot 告警仅核验。
 
-INSTALLATION
-------------
-For detailed instructions on how to install Roundcube webmail on your server,
-please refer to the [INSTALL.md](docs/INSTALL.md) document in the same directory as this document.
+确认后可运行 `node tools/polaris-protect.cjs --apply`。仅在没有保护时添加[分支保护](https://docs.github.com/en/rest/branches/branch-protection)，禁止强推和删除，管理员同样受限，仍可直接推送。公开仓库还会启用[私密漏洞报告](https://docs.github.com/en/rest/repos/repos#enable-private-vulnerability-reporting-for-a-repository)，并要求[所有外部贡献者的 Fork PR 工作流经审批后运行](https://docs.github.com/en/rest/actions/permissions#set-fork-pr-contributor-approval-permissions-for-a-repository)。脚本写入后会重新核验。退出码 `0` 表示通过，`2` 表示仍有缺项或需人工核对，`1` 表示请求或权限检查失败。
 
-If you're updating an older version of Roundcube please follow the steps
-described in the [UPGRADING.md](docs/UPGRADING.md) file.
+## 项目沿革与许可
 
+本分支以 Roundcube `1.7.7`（`3b774bc6272db5eeb680a802d83eb75d86a6fbb6`）为基线。2026-12-19 引入北极星主题、Gmail 接入、多邮箱切换和配套数据库改动，2026-12-20 在 `1.7.7-pv.3` 更新分支标识、测试和安全说明。
 
-BROWSER SUPPORT
----------------
-Roundcube uses jQuery 3.x (and other libs) for its client and therefore
-inherits the browser support from there. This currently includes:
+Roundcube 采用 [GPL 第 3 版或更高版本](docs/LICENSE.md)，对皮肤和插件设有例外。主题、插件和素材的适用许可见[许可与署名](THIRD_PARTY_NOTICES.md)。以下保留上游的许可声明。
 
-- Chrome: (Current - 1) and Current
-- Edge: (Current - 1) and Current
-- Firefox: (Current - 1) and Current, ESR
-- Safari: (Current - 1) and Current
-- Opera: Current
+### Roundcube Webmail
 
-
-LICENSE
--------
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License (**with exceptions
 for skins & plugins**) as published by the Free Software Foundation,
@@ -100,28 +81,5 @@ original version of the license.
 For more details about licensing and the exceptions for skins and plugins
 see [roundcube.net/license][license]
 
-
-CONTRIBUTION
-------------
-Want to help make Roundcube the best webmail solution ever?
-Roundcube is open source software. Our developers and contributors all
-are volunteers and we're always looking for new additions and resources.
-For more information visit [roundcube.net/contribute][contrib]
-
-
-CONTACT
--------
-For bug reports or feature requests please refer to the tracking system
-at [Github][githubissues] or subscribe to our mailing list.
-See [roundcube.net/support][support] for details.
-
-You're always welcome to send a message to the project admin:
-hello(at)roundcube(dot)net
-
-
-[iloha]:        https://sourceforge.net/projects/ilohamail/
-[gpl]:          https://www.gnu.org/licenses/
-[license]:      https://roundcube.net/license
-[contrib]:      https://roundcube.net/contribute
-[support]:      https://roundcube.net/support
-[githubissues]: https://github.com/roundcube/roundcubemail/issues
+[gpl]: https://www.gnu.org/licenses/
+[license]: https://roundcube.net/license

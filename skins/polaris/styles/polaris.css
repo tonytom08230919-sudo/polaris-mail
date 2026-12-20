@@ -63,7 +63,9 @@ html body #layout-menu,html body #layout-menu :is(.popover-header,.special-butto
 html body #layout-menu #taskmenu .special-buttons a:not(:focus) {
   background:var(--pv-night) !important; color:#eae6da; border-color:#45423d;
 }
-#layout-menu #logo { filter:invert(1); opacity:1; width:46px; mix-blend-mode:screen; }
+#layout-menu #logo {
+  filter:drop-shadow(0 3px 7px #07082666); opacity:1; width:50px; mix-blend-mode:normal;
+}
 html #layout-menu #taskmenu a { color:#f5f1e5; border-color:#3f3d38 !important; }
 html #layout-menu #taskmenu a.logout { color:#ff9380 !important; }
 html body #layout-menu #taskmenu a.selected {

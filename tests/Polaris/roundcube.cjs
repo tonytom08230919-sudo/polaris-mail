@@ -249,6 +249,21 @@ async function writer(url) {
   const rich=p.frameLocator('#composebody_ifr').locator('body');
   await rich.waitFor();
   await p.waitForFunction(()=>window.rcmail?.editor?.editor?.initialized);
+  if (version === '1.7.7') {
+    const guard = await p.evaluate(() => {
+      const ed = rcmail.editor.editor;
+      const draft = ed.getContent();
+      ed.setContent('<p><strong>mail</strong><iframe></iframe><object></object><embed></p>');
+      const html = ed.getContent();
+      ed.setContent(draft);
+      return {html, media:!!ed.plugins.media,
+        policy:ed.getDoc().querySelector('meta[http-equiv="Content-Security-Policy" i]')?.content};
+    });
+    assert.equal(guard.media, false);
+    assert.match(guard.policy, /object-src 'none'; frame-src 'none'/);
+    assert.match(guard.html, /<strong>mail<\/strong>/);
+    assert.doesNotMatch(guard.html, /<(?:iframe|object|embed)\b/i);
+  }
   await rich.click();
   await p.keyboard.press('Control+End');
   await p.keyboard.press('Enter');
@@ -333,6 +348,9 @@ async function gate(url) {
   await p.goto(url);
   await p.waitForSelector('.pv-clock time');
   await p.waitForSelector('.pv-reveal');
+  assert.match(await p.locator('link[rel~="icon"]').first().getAttribute('href'), /\/images\/favicon\.svg(?:\?|$)/);
+  await p.locator('.pv-wordmark #logo').evaluate(img => img.decode());
+  assert.match(await p.locator('.pv-wordmark #logo').getAttribute('src'), /\/images\/polaris\.svg(?:\?|$)/);
   await shot('login');
   await p.click('.pv-clock');
   assert.equal(await p.locator('.pv-clock span').textContent(),'本地');

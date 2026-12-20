@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 225" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="light" x1="0" x2="1">
+      <stop stop-color="#ee6646" stop-opacity="0"/><stop offset=".5" stop-color="#e2664a" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#ffc178"/>
+    </linearGradient>
+    <path id="star" d="M0-14Q1-1 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14"/>
+  </defs>
+  <g stroke="url(#light)">
+    <path d="M165 135C369 188 624 36 680-21"/>
+    <path d="M222 226C349 85 535 18 694 44" stroke-dasharray="2 5"/>
+    <ellipse cx="511" cy="32" rx="256" ry="64" transform="rotate(20 511 32)" stroke-opacity=".55"/>
+  </g>
+  <g fill="#fb663e">
+    <use href="#star" x="456" y="104"/>
+    <circle cx="378" cy="129" r="2.6"/><circle cx="514" cy="46" r="2"/>
+    <use href="#star" transform="translate(499 139) scale(.48)"/>
+  </g>
+</svg>

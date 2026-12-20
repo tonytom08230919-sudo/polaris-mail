@@ -6,7 +6,7 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const fs = require('node:fs');
 const file = path.resolve(__dirname,'../../北极星-交互体验.html');
-const output = path.resolve(__dirname,'../../temp/polaris-tests');
+const output = process.env.POLARIS_TEST_ROOT || path.resolve(__dirname,'../../temp/polaris-tests');
 fs.mkdirSync(output,{recursive:true});
 const report = (e, page, width, engine) =>
   page.screenshot({path:path.join(output,'demo-'+engine+'-'+width+'-'+e+'.png'),animations:'disabled'});
@@ -47,6 +47,11 @@ async function use(engine) {
       await p.goto(pathToFileURL(file).href);
       await p.waitForSelector('.d-row');
       assert.equal(await p.locator('.d-row').count(),15);
+      await p.click('#demo-notices');
+      await p.waitForSelector('dialog.demo-notices[open]');
+      assert.match(await p.textContent('dialog.demo-notices'), /CC BY-SA 3\.0/);
+      await p.keyboard.press('Escape');
+      await p.locator('dialog.demo-notices[open]').waitFor({state:'detached'});
       await overflow('.pv-listbar');
       await shot('inbox');
       await p.click('#theme');

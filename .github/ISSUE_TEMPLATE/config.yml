@@ -1,4 +1,7 @@
 contact_links:
-  - name: Ask for help
-    url: https://www.roundcubeforum.net/
-    about: Ask and discuss questions with other Roundcube community members.
+  - name: 私下报告安全问题
+    url: https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/SECURITY.md
+    about: 请先查看北极星维护者的私密反馈指南，避免在公开页面披露漏洞或用户数据。
+  - name: 安装、升级与 Gmail 授权
+    url: https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/POLARIS.md
+    about: 查看组织邮箱配置、Google 授权及常见问题排查方法。

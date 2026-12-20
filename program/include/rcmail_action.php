@@ -439,6 +439,7 @@ abstract class rcmail_action
 
         $rcmail->output->include_script('tinymce/tinymce.min.js');
         $rcmail->output->include_script('editor.js');
+        $rcmail->output->include_script('polaris_editor.js', 'foot');
     }
 
     /**

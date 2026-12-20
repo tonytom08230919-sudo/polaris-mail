@@ -2,7 +2,10 @@ name: E2E
 
 on:
   push:
+    branches-ignore: [polaris]
+    tags: ['**']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,7 +13,14 @@ permissions:
 jobs:
   browser_tests:
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[ci skip]') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name)"
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+       (github.repository != 'roundcube/roundcubemail' ||
+        github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name)) ||
+      (github.event_name == 'push' && github.repository == 'roundcube/roundcubemail' &&
+       !contains(github.event.head_commit.message, '[skip ci]') &&
+       !contains(github.event.head_commit.message, '[ci skip]'))
 
     strategy:
       fail-fast: false
@@ -47,6 +57,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
         uses: shivammathur/setup-php@fcafdd6392932010c2bd5094439b8e33be2a8a09 # v2.37.0
@@ -59,7 +71,7 @@ jobs:
       - name: Setup NPM
         uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '18'
+          node-version: '24'
 
       - name: Setup problem matchers
         run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
@@ -72,7 +84,7 @@ jobs:
 
       - name: Upload screenshots as artifacts
         # Upload screenshot if the test suite failed.
-        if: failure()
+        if: failure() && github.repository == 'roundcube/roundcubemail'
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: screenshots-php${{ matrix.php }}
@@ -80,7 +92,7 @@ jobs:
 
       - name: Upload browser console as artifacts
         # Upload console messages if the test suite failed.
-        if: failure()
+        if: failure() && github.repository == 'roundcube/roundcubemail'
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: console-php${{ matrix.php }}

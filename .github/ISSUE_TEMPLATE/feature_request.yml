@@ -1,28 +1,21 @@
-name: Suggest a new feature
-description: Suggest a new feature to be developed for Roundcube.
-title: "Suggest a new feature"
-labels: []
-assignees: []
+name: 建议北极星新功能
+description: 描述希望改进的 Polaris-VI 使用体验。
 body:
-  - type: checkboxes
+  - type: markdown
     attributes:
-      label: Prerequisites
-      options:
-        - label: I have [searched](https://github.com/roundcube/roundcubemail/issues?q=is%3Aissue) for duplicate or closed feature requests
-          required: true
-        - label: I have [searched](https://plugins.roundcube.net/) for plugins that provide already provide the feature
-          required: true
-  - type: textarea
-    id: proposal
-    attributes:
-      label: Proposal
-      description: Describe the new feature you would like to see in Roundcube.
-    validations:
-      required: true
+      value: |
+        请先[搜索已有建议](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/issues?q=is%3Aissue)。示例和截图请使用虚构数据，去掉真实账号、站点信息和邮件内容。涉及漏洞请按[安全反馈指南](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/SECURITY.md)私下报告。
   - type: textarea
     id: motivation
     attributes:
-      label: Motivation and context
-      description: Tell us why this change is needed or helpful, and what problems it may help solve.
+      label: 你想完成什么任务？
+      description: 描述当前操作以及遇到的困难，例如在手机上切换多个邮箱时的步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望怎样改进？
+      description: 描述期望的行为。若有现成的替代方案，也可以写下来。
     validations:
       required: true

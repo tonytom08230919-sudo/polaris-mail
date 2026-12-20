@@ -1,0 +1,79 @@
+name: Polaris
+
+on:
+  push:
+    branches: [polaris]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: polaris-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      POLARIS_PHP: php
+      POLARIS_BROWSER: chromium
+      TZ: Asia/Shanghai
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: '24'
+      - uses: shivammathur/setup-php@fcafdd6392932010c2bd5094439b8e33be2a8a09 # v2.37.0
+        with:
+          php-version: '8.4'
+          extensions: curl, dom, exif, fileinfo, gd, intl, mbstring, openssl, pdo_sqlite, sodium, zip
+          coverage: none
+          tools: none
+
+      # Install browser tools outside the checkout before running any PR code.
+      - name: Prepare Playwright and Chromium
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund --omit=optional playwright@1.62.1
+          node browser/node_modules/playwright/cli.js install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+          echo "POLARIS_TEST_ROOT=$RUNNER_TEMP/polaris-tests" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check syntax and time calculations
+        run: |
+          git ls-files -z -- program/js/polaris_editor.js 'skins/polaris/*.js' 'plugins/polaris_accounts/*.js' 'demo/*.js' 'tools/*.cjs' 'tests/Polaris/*.cjs' |
+            xargs -0 -n 1 node --check
+          git ls-files -z -- bin/polaris-db.php config/defaults.inc.php config/config.inc.php.sample \
+            program/lib/Roundcube/db/sqlite.php program/include/rcmail_action.php 'plugins/polaris_accounts/*.php' 'plugins/polaris_accounts/*.inc' \
+            plugins/polaris_accounts/config.inc.php.dist 'tests/Polaris/*.php' | xargs -0 -n 1 php -l
+          node --test tests/Polaris/time.test.cjs
+
+      - name: Build and test both offline tours
+        run: |
+          node tools/pack-demo.cjs
+          node tests/Polaris/demo.cjs "$POLARIS_BROWSER"
+          node tests/Polaris/accounts-demo.cjs
+          node tests/Polaris/instruments.cjs
+
+      - name: Restore runtime assets from the verified Roundcube release
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            https://github.com/roundcube/roundcubemail/releases/download/1.7.7/roundcubemail-1.7.7-complete.tar.gz \
+            --output "$RUNNER_TEMP/roundcube.tar.gz"
+          node tools/polaris-build.cjs prepare "$RUNNER_TEMP/roundcube.tar.gz"
+
+      - name: Test SQLite, local IMAP and simulated Google accounts
+        run: |
+          for mode in api upgrade prefix disabled secure elastic ui; do
+            node tests/Polaris/accounts.cjs 1.7.7 "$mode"
+          done
+          node tests/Polaris/roundcube.cjs 1.7.7 all

@@ -1,68 +1,48 @@
-name: Report a bug
-description: Describe a bug or issue you may have identified in Roundcube.
-title: "Provide a general summary of the issue"
-labels: []
-assignees: []
+name: 报告北极星问题
+description: 反馈 Polaris-VI 的界面、邮箱切换、收发或安装问题。
 body:
   - type: markdown
     attributes:
       value: |
-        **IMPORTANT!** If you have problems with your email account (e.g. cannot log in, emails got lost, etc.) or if you have questions how to configure your Outlook or mobile phone to get email, this isn't the right place to ask. **Roundcube is not a service but free software which somebody installed for you.**
-
-        Please contact your internet hosting provider or IT responsible instead. If you don't know who this might be, please review your bills and find out who you're paying for email and webhosting services.
-  - type: checkboxes
-    attributes:
-      label: Prerequisites
-      options:
-        - label: I have [searched](https://github.com/roundcube/roundcubemail/issues?q=is%3Aissue) for duplicate or closed issues
-          required: true
-        - label: I can recreate the issue with all plugins disabled
-          required: false
-  - type: textarea
-    id: what-happened
-    attributes:
-      label: Describe the issue
-      description: Provide a summary of the issue and what you expected to happen, including specific steps to reproduce.
-    validations:
-      required: true
-  - type: markdown
-    attributes:
-      value: |
-        ## Environment
-  - type: dropdown
-    id: browser
-    attributes:
-      label: What browser(s) are you seeing the problem on?
-      multiple: true
-      options:
-        - Chrome
-        - Edge
-        - Firefox
-        - Safari
-        - Other
-  - type: input
-    id: php
-    attributes:
-      label: What version of PHP are you using?
-      placeholder: "e.g., v7.2 or v8.1"
+        **涉及漏洞、越权或数据泄露，请改用[私密安全反馈](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/SECURITY.md)。** 账号找回、密码重置和投递记录请联系站点管理员。
+        请先[搜索已有问题](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/issues?q=is%3Aissue)，在标题、正文和截图中使用虚构数据。
   - type: input
     id: version
     attributes:
-      label: What version of Roundcube are you using?
-      placeholder: "e.g., v1.5.2 or v1.6.6"
+      label: 版本或提交号
+      placeholder: 例如 1.7.7-pv.3
     validations:
       required: true
-  - type: markdown
+  - type: dropdown
+    id: area
     attributes:
-      value: |
-        ## Logs
+      label: 出现问题的位置
+      multiple: true
+      options:
+        - 登录与组织邮箱
+        - Gmail 接入与邮箱切换
+        - 阅读、写信与附件
+        - 通信台、星图、速读与邮戳
+        - 安装、升级或数据库
+        - 离线演示
+        - 其他
+  - type: input
+    id: environment
+    attributes:
+      label: 使用环境
+      description: 浏览器、系统、PHP 和数据库类型与版本。只填与问题有关的部分，无需提供站点地址。
+      placeholder: 例如 Firefox、Windows、PHP 8.4、SQLite
   - type: textarea
-    id: js-errors
+    id: what-happened
     attributes:
-      label: JavaScript errors
-      description: Provide any relevant entries from the browser's JavaScript console.
+      label: 复现步骤、预期和实际结果
+      description: 请用示例账号或离线演示描述，并注明问题是否每次出现。
+    validations:
+      required: true
   - type: textarea
     id: logs
     attributes:
-      label: PHP errors
-      description: Provide any relevant entries from the Roundcube error log.
+      label: 可选的脱敏错误摘要
+      description: |
+        只写必要的错误类型和状态码。请勿粘贴完整日志、请求头、Cookie、OAuth 回调地址、令牌、密码或密钥。
+        分享截图前，遮住地址栏、账号、邮件和附件。详见[日志脱敏](https://github.com/tonytom08230919-sudo/roundcubemail-polaris/blob/polaris/docs/POLARIS.md#日志脱敏)。

@@ -1,5 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <circle cx="16" cy="16" r="15" fill="#000"/>
-  <path fill="#fff" d="M18 2Q19 10 27 11Q19 12 18 20Q17 12 9 11Q17 10 18 2M2 18L9 15L18 22L29 15L13 28Z"/>
-  <path fill="#000" d="M4 14C-2 30 20 20 32 9C27 22 0 34 0 23Q0 18 4 14Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="name">
+  <title id="name">Polaris-VI</title>
+  <defs>
+    <radialGradient id="sky" cx=".19" cy=".79" r=".95">
+      <stop stop-color="#ff9147"/><stop offset=".32" stop-color="#ee5633"/>
+      <stop offset=".58" stop-color="#772e55"/><stop offset=".83" stop-color="#323261"/>
+      <stop offset="1" stop-color="#141d43"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff9cf"/><stop offset=".53" stop-color="#fffdf9"/><stop offset="1" stop-color="#ffc2a1"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1=".85" x2=".88" y2=".1">
+      <stop stop-color="#d81722"/><stop offset=".46" stop-color="#ff5228"/><stop offset=".86" stop-color="#ffa555"/><stop offset="1" stop-color="#ffe3a3"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="1" x2=".8" y2="0">
+      <stop stop-color="#ff5b40"/><stop offset=".6" stop-color="#ac84aa"/><stop offset="1" stop-color="#7186fc"/>
+    </linearGradient>
+    <radialGradient id="shine"><stop stop-color="#ffdfbb" stop-opacity=".55"/><stop offset="1" stop-color="#ff9e70" stop-opacity="0"/></radialGradient>
+    <clipPath id="disc"><circle cx="128" cy="128" r="111"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc)">
+    <circle cx="128" cy="128" r="111" fill="url(#sky)"/>
+    <circle cx="151" cy="89" r="64" fill="url(#shine)"/>
+    <path fill="url(#light)" d="M151 29C156 77 160 84 211 89C161 93 156 102 151 145C146 101 143 94 91 89C142 84 146 77 151 29Z"/>
+    <path fill="#ffe0a1" d="M67 67Q69 84 85 86Q69 88 67 105Q65 88 49 86Q65 84 67 67Z"/>
+    <circle cx="106" cy="53" r="3.8" fill="white"/>
+    <circle cx="49" cy="117" r="2.5" fill="#fff6de"/>
+    <path fill="url(#light)" d="M14 148L77 122L132 164L243 109L143 202Z"/>
+    <path fill="#ff7b51" d="M14 148L139 192L118 241Z"/>
+    <path fill="#f92c1a" d="M110 210L240 117L239 244L114 244Z"/>
+    <path fill="#1b1938" d="M14 173L110 215L216 160L170 248L46 248Z"/>
+  </g>
+  <circle cx="128" cy="128" r="110" fill="none" stroke="url(#rim)" stroke-opacity=".55" stroke-width="2"/>
+  <path fill="url(#trail)" d="M32 93C-21 174 17 209 120 162C177 136 222 101 249 68C233 110 187 155 132 181C28 230-37 204 32 93Z"/>
+  <path fill="#fff6ac" opacity=".5" d="M79 177Q173 148 249 68Q185 149 79 177"/>
 </svg>
