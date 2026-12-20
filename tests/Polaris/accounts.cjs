@@ -297,34 +297,38 @@ async function addThroughUI(p,who) {
   assert.match(id,/^[a-f0-9]{32}$/);
   return id;
 }
+async function cityCompose(p) {
+  await p.goto(url);
+  execFileSync(fixture.php,[...fixture.args,path.join(__dirname,'contacts.php'),fixture.db],{windowsHide:true});
+  await p.click('.pv-contacts');
+  await p.locator('.pv-person').filter({hasText:'zheng@'}).click();
+  await p.selectOption('.pv-book select','SHA');
+  await p.locator('.pv-person').filter({hasText:'lin.hai@'}).click();
+  await shot(p,'contacts');
+  await p.click('.pv-address');
+  await p.waitForSelector('#composebody');
+  const expected = ['zheng@polaris.example','lin.hai@polaris.example'];
+  for (const address of expected) assert((await p.inputValue('#_to')).includes(address));
+  await p.click('.pv-time');
+  await p.click('.pv-contacts');
+  await p.locator('.pv-person').filter({hasText:'zheng@'}).click();
+  await p.selectOption('.pv-book select','WUH');
+  await p.locator('.pv-person').filter({hasText:'zhou@'}).click();
+  await p.click('.pv-address');
+  await p.waitForSelector('.pv-desk-dialog',{state:'detached'});
+  assert.equal((await p.inputValue('#_to')).match(/zheng@/g)?.length,1);
+  assert((await p.inputValue('#_to')).includes('zhou@polaris.example'));
+  await shot(p,'city-draft');
+}
 async function ui() {
   const p=await open();
   await p.waitForSelector('.pa-user');
   await shot(p,'native');
   if (run==='ui') {
-    execFileSync(fixture.php,[...fixture.args,path.join(__dirname,'contacts.php'),fixture.db],{windowsHide:true});
-    await p.click('.pv-contacts');
-    await p.locator('.pv-person').filter({hasText:'zheng@'}).click();
-    await p.selectOption('.pv-book select','SHA');
-    await p.locator('.pv-person').filter({hasText:'lin.hai@'}).click();
-    await shot(p,'contacts');
-    await p.click('.pv-address');
-    await p.waitForSelector('#composebody');
-    const expected = ['zheng@polaris.example','lin.hai@polaris.example'];
-    for (const address of expected) assert((await p.inputValue('#_to')).includes(address));
-    await p.click('.pv-time');
-    await p.click('.pv-contacts');
-    await p.locator('.pv-person').filter({hasText:'zheng@'}).click();
-    await p.selectOption('.pv-book select','WUH');
-    await p.locator('.pv-person').filter({hasText:'zhou@'}).click();
-    await p.click('.pv-address');
-    await p.waitForSelector('.pv-desk-dialog',{state:'detached'});
-    assert.equal((await p.inputValue('#_to')).match(/zheng@/g)?.length,1);
-    assert((await p.inputValue('#_to')).includes('zhou@polaris.example'));
-    await shot(p,'city-draft');
-    p.on('dialog',d=>d.accept());
-    await p.goto(url);
-    await p.waitForSelector('.pa-user');
+    // Keep the unsent draft independent of the account navigation and its unload prompts.
+    const tab = await p.context().newPage();
+    try { await cityCompose(tab); } finally { await tab.close(); }
+    await p.bringToFront();
   }
   console.log('native', await p.locator('#taskmenu a').evaluateAll(xs=>xs.map(x=>x.className).join(' | ')));
   await p.locator(sidebar).first().click();
