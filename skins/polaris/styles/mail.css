@@ -53,3 +53,17 @@ html body.task-mail #layout-content.pv-reading > .frame-content:has(#message-hea
 @media (max-width:355px) {
   .pv-reader .pv-index { font-size:0; }
 }
+@media (prefers-reduced-motion:no-preference) {
+  .pv-reader:not([hidden]),.pv-listbar { animation:pv-ink-in .22s ease-out; }
+  .task-mail #layout-content > .frame-content > #message-header,
+  .pa-sheet > #message-header { animation:pv-ink-in .23s ease-out; }
+  .task-mail #layout-content.pv-reading > .frame-content > #message-header,
+  .pv-reading > .pa-sheet > #message-header { animation:pv-reader-in .28s cubic-bezier(.12,.78,.3,1); }
+  @keyframes pv-reader-in { from { opacity:.52; transform:translateY(-10px); } }
+  .pv-progress { transition:transform .12s ease-out; }
+  .pv-listbar .pv-filter { transition:color .18s,background-color .18s,box-shadow .18s; }
+  :is(.pv-focus,.pv-exit,.pv-globe) .pv-icon { transition:transform .22s ease-out; }
+  .pv-focus:is(:hover,:focus-visible) .pv-icon { transform:scale(1.17); }
+  .pv-exit:is(:hover,:focus-visible) .pv-icon { transform:scale(.86); }
+  .pv-globe:is(:hover,:focus-visible) .pv-icon { transform:rotate(-22deg); }
+}

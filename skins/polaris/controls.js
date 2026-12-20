@@ -5,6 +5,10 @@
   const zh = /^zh\b|^zh_/i.test(lang);
   const t = (cn, en) => zh ? cn : en;
   const paths = {
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0M15 5a3.5 3.5 0 0 1 0 6.8M17 14q5 1 5 6"/>',
+    pause: '<path d="M8 5v14m8-14v14" stroke-width="3"/>',
+    play: '<path d="M6 4l13 8-13 8Z" fill="currentColor"/>',
+    reset: '<path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>',
     orbit: '<path d="M4 15 9 4l10 5-3 11L4 15Z M9 4l7 16"/><g fill="currentColor"><circle cx="4" cy="15" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="19" cy="9" r="1.5"/><circle cx="16" cy="20" r="1.5"/></g>',
     pace: '<path d="M3 5h18M3 19h18M3 10h8M3 14h6"/><path fill="currentColor" d="m15 9 5 3-5 3z"/>',
     stamp: '<path d="M3 3h4q2 3 4 0h2q2 3 4 0h4v4q-3 2 0 4v2q-3 2 0 4v4h-4q-2-3-4 0h-2q-2-3-4 0H3v-4q3-2 0-4v-2q3-2 0-4Z"/><path d="M8 15l3-4 2 2 2-3 2 5Z"/>',
@@ -48,6 +52,8 @@
   }
 
   function modal(name, title, content, onClose) {
+    // A second sheet can open while the first is finishing its exit transition.
+    document.querySelectorAll('dialog.pv-dialog[inert]:not([open])').forEach(old=>old.remove());
     const d = element('dialog', 'pv-dialog ' + name);
     if (typeof d.showModal !== 'function') return null;
     d.setAttribute('aria-label', title);
@@ -64,8 +70,13 @@
       if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) d.close();
     });
     d.addEventListener('close', () => {
+      d.inert = true;
       if (onClose) onClose();
-      d.remove();
+      // Focus and cleanup are immediate. Keep only an outgoing, non-interactive sheet.
+      const fade = d.contains(content) && d.getAnimations?.().find(a => a.transitionProperty === 'opacity');
+      const remove = () => d.remove();
+      if (fade && !document.hidden) fade.finished.then(remove, remove);
+      else remove();
     }, {once: true});
     document.body.append(d);
     d.showModal();

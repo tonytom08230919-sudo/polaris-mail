@@ -94,7 +94,8 @@
     function openDesk() {
       const insert = insertion();
       if (!insert) return warning();
-      window.PolarisDesk.create({insert}).open();
+      const to = form.querySelector('#_to, #compose-to, #to');
+      window.PolarisDesk.create({insert, addRecipients:emails=>window.PolarisCityBook.append(to,emails)}).open();
     }
     function stationery() {
       const insert = insertion();

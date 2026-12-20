@@ -94,6 +94,37 @@ async function notice(p) {
   await p.goto(e.center);
   return p.evaluate(()=>rcmail.env.pa_notice);
 }
+async function testContacts(p, other) {
+  execFileSync(fixture.php,[...fixture.args,path.join(__dirname,'contacts.php'),fixture.db,'api'],{windowsHide:true});
+  const e = await env(p);
+  const denied = await p.request.post(e.api,{form:{_token:'bad',op:'contacts',city:'CGO'},maxRedirects:0});
+  assert.doesNotMatch(await denied.text(),/zheng@/);
+  const first = await p.request.post(e.api,{form:{_token:e.token,op:'contacts',city:'CGO',limit:1}});
+  assert.match(first.headers()['cache-control'],/no-store/);
+  const data = (await first.json()).data;
+  assert.deepEqual(data.contacts,[{name:'郑晓星',email:'zheng@polaris.example'}]);
+  assert(data.nextCursor);
+  const page = {city:'CGO',limit:1,cursor:data.nextCursor};
+  assert.deepEqual((await post(p,'contacts',page)).contacts,[{name:'陈航',email:'chen@polaris.example'}]);
+  assert.equal((await post(p,'contacts',{...page,city:'NYC'})).problem,'bad_cursor');
+  assert.equal((await post(other,'contacts',page)).problem,'bad_cursor');
+  assert.deepEqual((await post(other,'contacts',{city:'CGO'})).contacts,[]);
+  assert.equal((await post(p,'contacts',{city:'private note'})).problem,'bad_request');
+  for (const [city,local] of Object.entries({SHA:'lin.hai',WUH:'zhou',NYC:'alex',DAC:'nadia',LAX:'sam'})) {
+    const result = await post(p,'contacts',{city});
+    assert.deepEqual(result.contacts.map(c=>c.email),[local+'@polaris.example']);
+  }
+  const london = await post(p,'contacts',{city:'LON',limit:1});
+  assert.equal(london.contacts[0].email,'one@polaris.example');
+  const second = await post(p,'contacts',{city:'LON',limit:1,cursor:london.nextCursor});
+  assert.equal(second.contacts[0].email,'two@polaris.example');
+  const paris = await post(p,'contacts',{city:'PAR'});
+  assert.deepEqual(paris.contacts,[]);
+  assert(paris.nextCursor);
+  const last = await post(p,'contacts',{city:'PAR',cursor:paris.nextCursor});
+  assert.deepEqual(last,{city:'PAR',contacts:[{name:'Lily',email:'lily@polaris.example'}],nextCursor:null});
+  console.log('City lookup, owner isolation, address fields and bounded cursor scans OK');
+}
 async function api() {
   const p = await open();
   const e = await env(p);
@@ -127,6 +158,7 @@ async function api() {
   assert.equal((await post(p,'accounts')).accounts.length,3);
   console.log('PKCE, consent, scope, identity, replay, relinking OK');
   const alex = await open('alex');
+  await testContacts(p,alex);
   assert.equal((await post(alex,'inbox',{account:'primary',cursor:owner.nextCursor,limit:2})).problem,'bad_cursor');
   assert.equal((await post(alex,'accounts')).accounts.length,1);
   assert.equal((await post(alex,'inbox',{account:north})).problem,'account_missing');
@@ -269,10 +301,40 @@ async function ui() {
   const p=await open();
   await p.waitForSelector('.pa-user');
   await shot(p,'native');
+  if (run==='ui') {
+    execFileSync(fixture.php,[...fixture.args,path.join(__dirname,'contacts.php'),fixture.db],{windowsHide:true});
+    await p.click('.pv-contacts');
+    await p.locator('.pv-person').filter({hasText:'zheng@'}).click();
+    await p.selectOption('.pv-book select','SHA');
+    await p.locator('.pv-person').filter({hasText:'lin.hai@'}).click();
+    await shot(p,'contacts');
+    await p.click('.pv-address');
+    await p.waitForSelector('#composebody');
+    const expected = ['zheng@polaris.example','lin.hai@polaris.example'];
+    for (const address of expected) assert((await p.inputValue('#_to')).includes(address));
+    await p.click('.pv-time');
+    await p.click('.pv-contacts');
+    await p.locator('.pv-person').filter({hasText:'zheng@'}).click();
+    await p.selectOption('.pv-book select','WUH');
+    await p.locator('.pv-person').filter({hasText:'zhou@'}).click();
+    await p.click('.pv-address');
+    await p.waitForSelector('.pv-desk-dialog',{state:'detached'});
+    assert.equal((await p.inputValue('#_to')).match(/zheng@/g)?.length,1);
+    assert((await p.inputValue('#_to')).includes('zhou@polaris.example'));
+    await shot(p,'city-draft');
+    p.on('dialog',d=>d.accept());
+    await p.goto(url);
+    await p.waitForSelector('.pa-user');
+  }
   console.log('native', await p.locator('#taskmenu a').evaluateAll(xs=>xs.map(x=>x.className).join(' | ')));
   await p.locator(sidebar).first().click();
   await p.waitForSelector('.pa-connect');
   await shot(p,'empty');
+  if (run==='prefix' || run==='disabled') {
+    execFileSync(fixture.php,[...fixture.args,path.join(__dirname,'contacts.php'),fixture.db],{windowsHide:true});
+    const {contacts} = await post(p,'contacts',{city:'CGO'});
+    assert.deepEqual(contacts.map(c=>c.email),['zheng@polaris.example','chen@polaris.example']);
+  }
   if(run==='disabled'){
     assert(await p.locator('.pa-connect').isDisabled());
     assert.equal((await post(p,'inbox',{account:'primary',limit:3})).messages.length,3);
@@ -300,6 +362,13 @@ async function ui() {
   await shot(p,'write');
   if(run==='elastic' || run==='secure' || run==='prefix')return;
   assert.equal(await p.inputValue('#compose-to'),'jy.lin@field.example');
+  await p.click('.pv-time');
+  await p.click('.pv-contacts');
+  await p.selectOption('.pv-book select','DAC');
+  await p.locator('.pv-person').filter({hasText:'nadia@'}).click();
+  await p.click('.pv-address');
+  assert.equal(await p.inputValue('#compose-to'),'jy.lin@field.example, nadia@polaris.example');
+  await p.fill('#compose-to','jy.lin@field.example');
   await p.fill('.pa-body','收到。附件是最新记录。');
   await p.setInputFiles('.pa-upload input',{name:'时间表.csv',mimeType:'text/csv',buffer:Buffer.from('date,01')});
   await p.click('.pv-postmark');

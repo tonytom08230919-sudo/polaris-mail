@@ -289,3 +289,36 @@ html body.task-settings .skinthumbnail { border-color:var(--pv-line); }
 html body.task-settings .formcontent .skinselection { color:var(--pv-sub); }
 html body #layout .floating-action-buttons a.button { opacity:1; box-shadow:0 2px 6px #201c1630; }
 html body #layout .floating-action-buttons a.button:hover { background:var(--pv-pressed); }
+
+/* Animate the shell only. The message body and editor frame retain their own styles. */
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes pv-sheet-in {
+    from { opacity:.3; transform:translateY(12px) scale(.984); }
+    to { opacity:1; transform:none; }
+  }
+  @keyframes pv-ink-in { from { opacity:.35; transform:translateY(6px); } }
+  @keyframes pv-mark { 45% { transform:rotate(-14deg) scale(1.32); } }
+  :is(.pv-dialog,.pa-dialog)[open] { animation:pv-sheet-in .235s cubic-bezier(.18,.78,.2,1); }
+  :is(.pv-dialog,.pa-dialog)[open]::backdrop { animation:pv-dim .2s ease-out; }
+  @keyframes pv-dim { from { opacity:0; } }
+  @supports (overlay:auto) and (transition-behavior:allow-discrete) {
+    :is(.pv-dialog,.pa-dialog):not([open]),
+    :is(.pv-dialog,.pa-dialog):not([open])::backdrop {
+      transition:opacity .13s,transform .13s,display .13s allow-discrete,overlay .13s allow-discrete;
+      opacity:0; pointer-events:none;
+    }
+    :is(.pv-dialog,.pa-dialog):not([open]) { transform:translateY(7px) scale(.982); }
+  }
+  #layout-menu :is(#logo,.d-brand img),#layout-menu > img { transition:transform .36s cubic-bezier(.17,.75,.26,1.5); }
+  #layout-menu :is(#logo,.d-brand img):hover,#layout-menu > img:hover { transform:rotate(-9deg) scale(1.1); }
+  #layout-menu #taskmenu > a::before,#layout-menu button > svg { transition:transform .22s ease-out; }
+  #layout-menu #taskmenu > a:is(:hover,:focus-visible)::before,#layout-menu button:is(:hover,:focus-visible) > svg {
+    transform:translateY(-2px);
+  }
+  #layout-menu #taskmenu > a,#layout > div > :is(.header,.footer),
+  #layout :is(.searchbar,.listing li > a),#messagelist tbody td,.d-row {
+    transition:background-color .18s,border-color .18s,box-shadow .18s;
+  }
+  .d-flag[aria-pressed="true"] svg,#messagelist tbody tr td.flags .flagged::before { animation:pv-mark .32s ease-out; }
+  #messagestack :is(.alert,.confirmation,.error) { animation:pv-ink-in .19s ease-out; }
+}

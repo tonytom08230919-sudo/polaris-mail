@@ -49,7 +49,11 @@
       if (!rcmail.env.contentframe) rcmail.msglist_dbl_click(messages);
     });
     if (window.PolarisDesk) {
-      const desk = window.PolarisDesk.create();
+      const desk = window.PolarisDesk.create({compose:emails=>{
+        if (!rcmail.commands.compose) return false;
+        rcmail.command('compose',emails.join(', '));
+        return true;
+      }});
       const surface = element('div', 'pv-surface');
       const narrow = window.matchMedia('(max-width: 1024px)');
       let blank = false, hidden = preference('folded') === true, dialog = false;

@@ -1,6 +1,6 @@
 # Polaris-VI Mail 许可与署名
 
-北极星邮件系统在 [Roundcube Webmail 1.7.7](https://github.com/roundcube/roundcubemail/tree/1.7.7) 上开发。2026 年 12 月 19 日加入主题、多邮箱插件、账号数据表与离线演示。12 月 20 日更新视觉设计、测试、打包与发布说明。完整修改记录见[项目源码](https://github.com/tonytom08230919-sudo/polaris-mail)。
+北极星邮件系统在 [Roundcube Webmail 1.7.7](https://github.com/roundcube/roundcubemail/tree/1.7.7) 上开发。2026 年 12 月 19 日加入主题、多邮箱插件、账号数据表与离线演示。12 月 20 日更新视觉设计、测试、打包与发布说明，并加入六城通信台、按城市查找联系人及交互动效。完整修改记录见[项目源码](https://github.com/tonytom08230919-sudo/polaris-mail)。
 
 ## 程序
 

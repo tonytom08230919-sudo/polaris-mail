@@ -82,13 +82,19 @@
       full=null;
       view.replaceChildren();
     }
+    function cityDraft(emails) {
+      if (!alive || drafts.get(id)?.busy) return false;
+      if (drafts.has(id) && !window.confirm(t('把所选联系人加入此邮箱已有的草稿？','Add these recipients to this mailbox’s existing draft?'))) return false;
+      compose();
+      return window.PolarisCityBook.append(view.querySelector('#compose-to'),emails);
+    }
     function blank(focus=false) {
       const prior=selected;
       clearReader();
       mode='list';renderMode();
       if(focus && prior)list.querySelector('[data-message="'+CSS.escape(prior)+'"] .pa-letter')?.focus({preventScroll:true});
       if(window.PolarisDesk && !narrow.matches) {
-        desk=window.PolarisDesk.create();desk.mount(view);
+        desk=window.PolarisDesk.create({compose:cityDraft});desk.mount(view);
       } else {
         view.append(h('div','pa-wait',icon('mail'),t('选择一封邮件阅读','Choose a message to read')));
       }
@@ -134,7 +140,7 @@
         filters.append(b);
       }
       window.PolarisOrbit?.attach(filters,list);
-      if(window.PolarisDesk)filters.append(btn('pa-clock',t('通信时钟','World time'),()=>window.PolarisDesk.create().open(),'globe',true));
+      if(window.PolarisDesk)filters.append(btn('pa-clock',t('通信时钟','World time'),()=>window.PolarisDesk.create({compose:cityDraft}).open(),'globe',true));
     }
     async function load(reset=false,keepView=false) {
       const seq=++listSeq;

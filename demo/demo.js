@@ -8,7 +8,12 @@
   }));
   const sidebar = q('#mails'), search = q('#query');
   const article = q('article'), surface = q('.pv-surface'), composer = q('#compose-content');
-  const narrow = matchMedia('(max-width:880px)'), desk = window.PolarisDesk.create();
+  function cityDraft(emails) {
+    if (drafts.has(-1) && !window.confirm('将所选联系人添加到现有草稿？')) return false;
+    compose();
+    return window.PolarisCityBook.append(fields[0],emails);
+  }
+  const narrow = matchMedia('(max-width:880px)'), desk = window.PolarisDesk.create({compose:cityDraft});
   const fields = ['#to','#compose-subject','#composebody'].map(q);
   const attachments = {env:{attachments:{}}};
   const drafts = new Map();
@@ -28,7 +33,7 @@
       q('.pv-city select').focus({preventScroll:true});
       return;
     }
-    window.PolarisDesk.create().open();
+    window.PolarisDesk.create({compose:cityDraft}).open();
   }
   function resize() {
     const mount = mode === 'home' && !narrow.matches;

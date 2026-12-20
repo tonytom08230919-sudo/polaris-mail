@@ -1,11 +1,12 @@
 <?php
 declare(strict_types=1);
 
-use Polaris\Accounts\{Codec, Configuration, GmailInbox, Google, InboxPage, Mail, OrganizationInbox, Problem, Store};
+use Polaris\Accounts\{CityContacts, Codec, Configuration, GmailInbox, Google, InboxPage, Mail, OrganizationInbox, Problem, Store};
 
 require_once __DIR__ . '/lib/Core.php';
 require_once __DIR__ . '/lib/Google.php';
 require_once __DIR__ . '/lib/Inbox.php';
+require_once __DIR__ . '/lib/CityContacts.php';
 require_once __DIR__ . '/lib/Mail.php';
 
 /** Authenticated, tab-local account switching. Roundcube's IMAP session is never replaced. */
@@ -198,9 +199,13 @@ class polaris_accounts extends rcube_plugin
         $account = $this->input('account');
         $cursor = $this->input('cursor');
         $limit = max(1, min(25, (int) ($this->input('limit') ?: 15)));
-        // The organization inbox must also work on sites without any Google client.
+        // The local address book and organization inbox work without a Google client.
         $key = hash_hmac('sha256', "polaris-page-v1\0" . $this->app->user->ID . "\0" . session_id(),
             (string) $this->app->config->get('des_key'), true);
+        if ($op === 'contacts') {
+            $book = new CityContacts($this->app, new InboxPage($key, 'primary', 'contacts'));
+            return $book->listing($this->input('city'), $cursor, $limit);
+        }
         if ($op === 'inbox' && $account === 'primary') {
             $source = new OrganizationInbox($this->app->get_storage(), new InboxPage($key, 'primary', 'imap'));
             return $source->inbox($cursor, $limit);

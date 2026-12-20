@@ -7,7 +7,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const version='1.7.7', tag='3b774bc6272db5eeb680a802d83eb75d86a6fbb6';
 const digest='cc9358a27cda7b3e62c4b6758897bc0f132fe58420d02b2e842be7e10a1dd3fb';
-const name='roundcubemail-polaris-'+version+'-pv.3';
+const name='roundcubemail-polaris-'+version+'-pv.4';
 const [mode,input,directory]=process.argv.slice(2);
 const run=(command,args,opts={})=>execFileSync(command,args,{cwd:root,windowsHide:true,maxBuffer:32*1024*1024,...opts});
 const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -74,7 +74,7 @@ if(mode==='prepare') {
   check(run('git',['rev-parse',version+'^{commit}'],{encoding:'utf8'}).trim()===tag,'Upstream tag mismatch');
   run('git',['merge-base','--is-ancestor',tag,'HEAD']);
   const notices=['LICENSE.md','THIRD_PARTY_NOTICES.md','docs/LICENSE.md','docs/SECURITY.md'];
-  const allowed=['README.md','docs/POLARIS.md',...notices,'config/defaults.inc.php','config/config.inc.php.sample',
+  const allowed=['README.md','docs/POLARIS.md','docs/images/polaris-desk.png',...notices,'config/defaults.inc.php','config/config.inc.php.sample',
     'bin/polaris-db.php','program/lib/Roundcube/db/sqlite.php','SQL/sqlite.initial.sql','SQL/mysql.initial.sql','SQL/postgres.initial.sql',
     'program/include/rcmail_action.php','program/js/polaris_editor.js',
     'plugins/polaris_accounts','skins/polaris'];

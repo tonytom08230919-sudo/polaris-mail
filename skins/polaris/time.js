@@ -4,8 +4,10 @@
   const minute = 60000, day = 1440 * minute;
   // Stable identifiers are stored instead of labels, offsets or geolocation.
   const cities = [
+    ['CGO', '郑州', 'Zhengzhou', 'Asia/Shanghai', 113.63, 34.75],
     ['BJS', '北京', 'Beijing', 'Asia/Shanghai', 116.41, 39.90],
     ['SHA', '上海', 'Shanghai', 'Asia/Shanghai', 121.47, 31.23],
+    ['WUH', '武汉', 'Wuhan', 'Asia/Shanghai', 114.31, 30.59],
     ['HKG', '香港', 'Hong Kong', 'Asia/Hong_Kong', 114.17, 22.32],
     ['TPE', '台北', 'Taipei', 'Asia/Taipei', 121.57, 25.03],
     ['SIN', '新加坡', 'Singapore', 'Asia/Singapore', 103.82, 1.35],
@@ -99,17 +101,22 @@
       .filter(ms => ms + local(ms, city).offset * minute === wall).sort((a, b) => a - b);
   }
 
-  // One 30-minute meeting, starting on a quarter hour, in the next seven days.
+  const defaults = ['CGO', 'SHA', 'WUH', 'NYC', 'DAC', 'LAX'];
+  const working = t => t.weekday > 0 && t.weekday < 6 && t.minutes >= 540 && t.minutes < 1080;
+  // One meeting, starting on a quarter hour, in the next seven days.
   // Choose a shared weekday slot first, then minimise the worst inconvenience.
   // Local offsets are recomputed at every candidate, including DST changes.
-  function suggest(after, stations) {
+  function suggest(after, stations, duration = 30) {
+    if (!stations.length || !Number.isInteger(duration) || duration < 1 || duration > 120) {
+      throw new RangeError('Choose cities and a duration between 1 and 120 minutes');
+    }
     const start = (Math.floor(after / (15 * minute)) + 1) * 15 * minute;
     let best = null;
     for (let ms = start; ms < start + 7 * day; ms += 15 * minute) {
       let worst = 0, total = 0, weekends = 0;
       for (const city of stations) {
         const t = local(ms, city);
-        const cost = Math.max(0, 9 * 60 - t.minutes, t.minutes + 30 - 18 * 60);
+        const cost = Math.max(0, 9 * 60 - t.minutes, t.minutes + duration - 18 * 60);
         if (t.weekday === 0 || t.weekday === 6) weekends++;
         total += cost;
         worst = Math.max(worst, cost);
@@ -168,7 +175,7 @@
     ].map(fold).join('\r\n');
   }
 
-  const api = {cities, places, minute, day, floor, utcDate, utcTime, wallTime, local, candidates, sun, summary, suggest, calendar};
+  const api = {cities, places, defaults, working, minute, day, floor, utcDate, utcTime, wallTime, local, candidates, sun, summary, suggest, calendar};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else window.PolarisTime = api;
 })();

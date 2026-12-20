@@ -6,6 +6,17 @@ const T = require('../../skins/polaris/time.js');
 const at = date => Date.parse(date + ':00Z');
 const cities = (...ids) => ids.map(id => T.places.get(id));
 const [nyc, ktm, sh, lon] = cities('NYC','KTM','SHA','LON');
+test('six station defaults, hour boundaries and duration-aware slots', () => {
+  assert.deepEqual(T.defaults,['CGO','SHA','WUH','NYC','DAC','LAX']);
+  assert.deepEqual(cities(...T.defaults).map(c=>T.local(Date.UTC(2027,0,4,1),c).time),
+    ['09:00','09:00','09:00','20:00','07:00','17:00']);
+  const morning=Date.UTC(2027,0,4,1);
+  assert.ok(T.working(T.local(morning,sh)));
+  assert.ok(!T.working(T.local(morning+9*3600000,sh)));
+  const beforeClose=Date.UTC(2027,0,4,9,1);
+  assert.equal(T.suggest(beforeClose,[sh],30).ms,Date.UTC(2027,0,4,9,15));
+  assert.equal(T.suggest(beforeClose,[sh],60).ms,morning+T.day);
+});
 test('text input fallback rejects rollover and invalid dates', () => {
   assert.equal(T.wallTime('2027-02-29','08:10'),null);
   assert.equal(T.wallTime('2028-02-29','08:10'),at('2028-02-29T08:10'));

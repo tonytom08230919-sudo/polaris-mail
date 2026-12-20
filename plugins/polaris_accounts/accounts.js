@@ -84,11 +84,18 @@
   const avatar=(a,i)=>h('span','pa-avatar '+(i?'pa-ext':'pa-main'),i?String(i).padStart(2,'0'):icon('home'));
   const kind=a=>a.provider==='imap'?t('组织邮箱','Organization'):'Gmail';
   function dialog(title,cls='') {
+    document.querySelectorAll('dialog.pa-dialog[inert]:not([open])').forEach(old=>old.remove());
     const d=h('dialog','pa-dialog '+cls);
     d.setAttribute('aria-label',title);
     const header=h('div','pa-dialog-head',h('h2','',title),btn('pa-quiet',closeText,()=>d.close(),'close',true));
     d.append(header);
-    d.addEventListener('close',()=>d.remove(),{once:true});
+    d.addEventListener('close',()=>{
+      d.inert=true;
+      const fade=d.getAnimations?.().find(a=>a.transitionProperty==='opacity');
+      const remove=()=>d.remove();
+      if(fade && !document.hidden)fade.finished.then(remove,remove);
+      else remove();
+    },{once:true});
     d.addEventListener('click',e=>{
       if(e.target!==d)return;
       const r=d.getBoundingClientRect();
@@ -351,6 +358,7 @@
     const env=rc.env.polaris_accounts;
     if(!env)return;
     const api=transport(rc,env);
+    window.PolarisAccounts.cityContacts=(city,cursor)=>api.request('contacts',{city,cursor});
     const root=document.getElementById('pa-root');
     const app=root?mount(root,api):null;
     if (rc.task==='mail')nativeSwitcher(rc,env,api);

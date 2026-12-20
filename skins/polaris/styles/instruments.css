@@ -115,8 +115,41 @@
   .pv-orbit-card bdi:first-of-type { font-size:16px; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .pv-sky .pv-bearing { animation:pv-signal .45s ease-out; }
+  /* The sweep is a single clipped layer. The map and its pointer targets stay fixed. */
+  .pv-sky::before {
+    content:""; position:absolute; inset:5.7%; border-radius:50%; pointer-events:none;
+    background:conic-gradient(transparent 75%,#f897591f 95%,#ffa67650 99.8%,#ffcb89a1);
+    opacity:0; animation:pv-sweep 1.55s cubic-bezier(.42,.2,.32,1);
+  }
+  @keyframes pv-sweep {
+    from { transform:rotate(-28deg); }
+    14%,64% { opacity:1; }
+    to { transform:rotate(364deg); }
+  }
+  .pv-sky .pv-bearing { animation:pv-signal .45s ease-out; transition:d .21s ease-out; }
   @keyframes pv-signal { from { stroke-dasharray:0 230; } to { stroke-dasharray:230 0; } }
+  .pv-sky .pv-track { animation:pv-trace 1.6s ease-out; }
+  @keyframes pv-trace { from { stroke-dashoffset:45; } }
+  .pv-points .pv-point[aria-pressed=true]::after {
+    content:""; position:absolute; inset:0; border:1px solid currentColor; border-radius:50%;
+    pointer-events:none; opacity:0; animation:pv-ping .65s ease-out;
+  }
+  @keyframes pv-ping {
+    from { opacity:.95; transform:scale(.55); }
+    to { transform:scale(1.7); }
+  }
+  .pv-point[aria-pressed=true] > :is(i,svg) { animation:pv-mark .37s ease-out; }
+  .pv-orbit-card > * { animation:pv-ink-in .18s ease-out; }
+  .pv-post-panel .pv-print { overflow:hidden; }
+  .pv-post-panel .pv-print canvas { animation:pv-imprint .39s ease-out; }
+  @keyframes pv-imprint {
+    from { opacity:.36; transform:scale(1.1) rotate(-2deg); }
+    66% { transform:scale(.985); }
+  }
+  .pv-post-panel:has(.pv-edition:nth-child(2)[aria-pressed=true]) canvas { animation-name:pv-feed; }
+  .pv-post-panel:has(.pv-edition:nth-child(3)[aria-pressed=true]) canvas { animation-name:pv-refeed; }
+  @keyframes pv-feed { from { opacity:.52; transform:translateX(9%); } }
+  @keyframes pv-refeed { from { opacity:.52; transform:translateY(-10%); } }
 }
 
 /* The reading controls live in the message frame and work at its width. */

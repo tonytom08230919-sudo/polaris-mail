@@ -304,3 +304,27 @@ button.pa-btn.pa-outline { border-color:var(--pv-key); padding:7px 15px; }
   #pa-tools .pa-center-link { padding:6px 8px; }
   .pa-alert { padding:5px 8px 5px 12px; font-size:12px; }
 }
+
+/* Account transitions also work with the stock Elastic skin. */
+@media (prefers-reduced-motion:no-preference) {
+  .pa-center-inner,.pa-identity,.pa-list-heading,.pa-message-bar,.pa-edit-sheet,.pa-alert:not([hidden]),
+  .pa-top .pa-switch b { animation:pa-arrive .24s cubic-bezier(.2,.76,.28,1); }
+  @keyframes pa-arrive { from { opacity:.32; transform:translateY(6px); } }
+  .pa-postmark::before { animation:pa-sunrise .55s cubic-bezier(.15,.8,.27,1.15); }
+  .pa-postmark::after,.pa-postmark i { animation:pa-lines .55s .08s cubic-bezier(.4,0,.2,1) backwards; }
+  .pa-postmark span { animation:pa-letter .65s .08s cubic-bezier(.15,.8,.21,1.1) backwards; }
+  @keyframes pa-sunrise { from { opacity:0; transform:translateY(45%) scale(.7); } }
+  @keyframes pa-lines { from { transform:rotate(-27deg) scaleX(0); } }
+  @keyframes pa-letter { from { opacity:0; transform:rotate(-27deg) translateX(-98%); } }
+  .pa-dialog .pa-pick .pa-avatar,.pa-entry .pa-avatar { animation:pa-arrive .22s backwards; }
+  :is(.pa-pick,.pa-entry):nth-child(2) .pa-avatar { animation-delay:45ms; }
+  :is(.pa-pick,.pa-entry):nth-child(n+3) .pa-avatar { animation-delay:90ms; }
+  .pa-row,.pa-btn { transition:box-shadow .15s,color .15s,background-color .15s; }
+  .pa-pick > .pa-i,.pa-open .pa-i { transition:transform .2s ease-out; }
+  .pa-pick:not([aria-current]):is(:hover,:focus-visible) > .pa-i,
+  .pa-open:is(:hover,:focus-visible) .pa-i { transform:translateX(3px); }
+  .pa-switch:is(:hover,:focus-visible) > .pa-i:first-child { animation:pa-swap .32s ease-out; }
+  @keyframes pa-swap { from { transform:rotate(-180deg); } }
+  .pa-row.pa-starred .pa-star[aria-pressed=true]:is(:hover,:focus) .pa-i { animation:pa-star .32s ease-out; }
+  @keyframes pa-star { 50% { transform:rotate(-16deg) scale(1.31); } }
+}

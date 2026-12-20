@@ -56,3 +56,15 @@
   .pv-writing:has(.pv-undo) .pv-icon { display:none; }
   .pv-writing:has(.pv-undo) .pv-button { padding-inline:4px; }
 }
+@media (prefers-reduced-motion:no-preference) {
+  #compose-content #compose-headers,#compose-content .d-form > label,.pv-writing,.pv-writing-status:not(:empty),
+  .pv-check-dialog li { animation:pv-ink-in .24s ease-out backwards; }
+  .pv-check-dialog li:nth-child(2) { animation-delay:40ms; }
+  .pv-check-dialog li:nth-child(3) { animation-delay:80ms; }
+  .pv-check-dialog li:nth-child(n+4) { animation-delay:120ms; }
+  .pv-writing .pv-icon { transition:transform .2s ease; }
+  .pv-writing .pv-button:is(:hover,:focus-visible) .pv-icon { transform:rotate(-8deg) translateY(-2px); }
+  .pv-writing .pv-postmark:active .pv-icon { transform:rotate(8deg) scale(.8); }
+  .pv-sheet .pv-note { transition:box-shadow .18s; }
+  .pv-sheet .pv-note:focus { box-shadow:inset 4px 0 var(--pv-verm); }
+}

@@ -37,16 +37,20 @@ final class InboxPage
         return Codec::decode($token);
     }
 
+    public function cursor(string $context, ?string $next): ?string
+    {
+        if ($next === null || $next === '') {
+            return null;
+        }
+        $token = Codec::encode($next);
+        return $this->signature($context, $token) . '.' . $token;
+    }
+
     public function page(string $context, array $messages, ?string $next): array
     {
-        $cursor = null;
-        if ($next !== null && $next !== '') {
-            $token = Codec::encode($next);
-            $cursor = $this->signature($context, $token) . '.' . $token;
-        }
         return [
             'schema' => 1, 'accountId' => $this->account, 'provider' => $this->provider,
-            'messages' => $messages, 'nextCursor' => $cursor,
+            'messages' => $messages, 'nextCursor' => $this->cursor($context, $next),
         ];
     }
 

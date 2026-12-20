@@ -3,8 +3,29 @@
   'use strict';
   window.addEventListener('load', () => {
     const mode = document.querySelector('.pv-mode .theme');
+    const poster = document.querySelector('.pv-poster');
+    if (poster && CSS.supports('width:1cqw')) {
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      const broadcast = () => {
+        if (motion.matches && poster.clientHeight) poster.classList.add('pv-on-air');
+      };
+      const finish = event => {
+        if (event.animationName === 'pv-beacon') poster.classList.remove('pv-on-air');
+      };
+      poster.addEventListener('animationend', finish);
+      poster.addEventListener('animationcancel', finish);
+      poster.addEventListener('pointerenter', broadcast);
+      mode?.addEventListener('click', broadcast);
+      broadcast();
+    }
     if (mode) {
-      mode.addEventListener('click', e => e.preventDefault());
+      mode.addEventListener('click', e => {
+        e.preventDefault();
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) mode.classList.add('pv-change');
+      });
+      mode.addEventListener('animationend', e => {
+        if (e.animationName === 'pv-eclipse') mode.classList.remove('pv-change');
+      });
       mode.addEventListener('keydown', e => {
         if (e.key === ' ') { e.preventDefault(); mode.click(); }
       });

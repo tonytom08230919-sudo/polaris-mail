@@ -79,7 +79,7 @@ async function desktop(url) {
   await p.click('.pv-globe');
   await setTime();
   const clocks = await p.locator('.pv-city strong').allTextContents();
-  assert.deepEqual(clocks,['10:15','02:15','21:15']);
+  assert.deepEqual(clocks,['10:15','10:15','10:15','21:15','08:15','18:15']);
   assert.match(await p.locator('.pv-offset').last().textContent(),/12\/31/);
   await p.locator('.pv-city select').nth(1).selectOption('KTM');
   assert.equal(await p.locator('.pv-city strong').nth(1).textContent(),'08:00');
@@ -190,7 +190,7 @@ async function writer(url) {
   await p.click('.pv-time');
   await setTime('2027-07-01','02:15');
   await p.click('.pv-use');
-  assert.equal(await field.inputValue(),'前文2027-07-01 02:15 UTC（上海 07-01 10:15，伦敦 07-01 03:15，纽约 06-30 22:15）　后文');
+  assert.equal(await field.inputValue(),'前文2027-07-01 02:15 UTC（郑州 07-01 10:15，上海 07-01 10:15，武汉 07-01 10:15，纽约 06-30 22:15，达卡 07-01 08:15，洛杉矶 06-30 19:15）　后文');
   await p.click('.pv-undo');
   assert.equal(await field.inputValue(),'前文　后文');
   await p.click('.pv-time');
